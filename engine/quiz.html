@@ -1,0 +1,139 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#07162B;font-family:Montserrat;color:#fff;font-weight:800;position:relative}
+canvas{position:absolute;left:0;top:0}
+.hd{position:absolute;left:70px;top:92px;width:940px;height:148px;border-radius:36px;display:flex;align-items:center;gap:26px;padding:0 30px 0 14px}
+.glass{background:linear-gradient(160deg,rgba(57,217,255,.20),rgba(16,43,80,.82) 34%,rgba(9,28,56,.90));border:3px solid #39D9FF;box-shadow:0 0 26px rgba(57,217,255,.42),inset 0 2px 0 rgba(255,255,255,.28),inset 0 0 40px rgba(57,217,255,.10)}
+.hd img{width:122px;height:122px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.hd b{display:block;font-size:60px;line-height:62px;font-weight:900;letter-spacing:1px}.hd i{font-style:normal;display:block;color:#39D9FF;font-size:37px;line-height:44px;letter-spacing:5.5px}
+.ft{position:absolute;left:70px;top:1408px;width:940px;text-align:center}
+.ft b{display:block;font-size:43px;line-height:54px;font-weight:900;white-space:nowrap}.ft i{font-style:normal;font-weight:600;font-size:30px;line-height:41px;color:#CFE9FF;display:block}.ft em{font-style:normal;color:#FFD166;font-weight:800}
+.rule{height:3px;background:linear-gradient(90deg,transparent,#39D9FF,transparent);margin-bottom:12px}
+.sc{position:absolute;left:70px;top:272px;width:940px;height:1110px;display:none;flex-direction:column;align-items:center}
+h1{font-weight:900;font-size:66px;line-height:76px;text-align:center;letter-spacing:.5px;white-space:nowrap}
+.cy{color:#39D9FF;text-shadow:0 0 26px rgba(57,217,255,.65)}.gr{color:#20DFA5;text-shadow:0 0 26px rgba(32,223,165,.6)}.go{color:#FFD166}
+.card{border-radius:40px;width:940px}
+.opt{display:flex;align-items:center;gap:32px;padding:0 34px;height:200px;flex:none;font-size:50px;line-height:58px;font-weight:700;margin-bottom:28px}
+.k{flex:none;width:104px;height:104px;border-radius:28px;background:linear-gradient(150deg,#39D9FF,#168BFF);color:#06142A;font-weight:900;font-size:62px;display:grid;place-items:center}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:940px}.mini .opt{height:186px;margin:0;padding:0 22px;gap:20px;font-size:36px;line-height:43px;border-radius:32px}.mini .k{width:74px;height:74px;font-size:44px;border-radius:20px}
+sub{font-size:.62em;line-height:0;vertical-align:-.18em}
+</style><body><canvas id=c width=1080 height=1920></canvas>
+<div class="hd glass" id=hd><img src=logo.png><div style="flex:1"><b>DNA INDORE</b><i>NURSING QUIZ</i></div><svg id=cross width=88 height=88 viewBox="-44 -44 88 88"><path d="M-13-38h26v25h25v26h-25v25h-26v-25h-25v-26h25z" fill="#39D9FF"/></svg></div>
+<div class=ft><div class=rule></div><b id=fn>DRISHTI NURSING ACADEMY INDORE</b><i>101, 102 First Floor, G, Sachanand Complex,</i><i>Vijay Nagar Square, Indore&ensp;<em>7000921956</em></i></div>
+
+<div class=sc id=s1 style="justify-content:center"><div id=t1 style="text-align:center"><div style="font-size:134px;line-height:140px;font-weight:900;letter-spacing:-1px" id=w1></div><div style="font-size:134px;line-height:140px;font-weight:900;letter-spacing:-1px" id=w2 class=cy></div></div>
+<div style="height:310px;flex:none"></div><div data-i=.9 style="font-size:49px;line-height:62px;text-align:center;letter-spacing:1px">TEST YOUR<br>NURSING KNOWLEDGE</div></div>
+
+<div class=sc id=s2><h1 class=cy data-i=3>PATIENT SCENARIO</h1>
+<div id=q class="card glass" data-i=3.15 data-f=z style="margin-top:22px;padding:40px 46px;font-size:54px;line-height:71px;font-weight:700"></div></div>
+
+<div class=sc id=s3><h1 id=stem data-i=10 style="font-size:51px;line-height:64px;margin:14px 0 34px;white-space:normal"></h1>
+<div class="card glass opt" data-o=0 data-i=10.5 data-f=l><span class=k>A</span><span class=ot></span></div><div class="card glass opt" data-o=1 data-i=12.2 data-f=l><span class=k>B</span><span class=ot></span></div><div class="card glass opt" data-o=2 data-i=13.75 data-f=l><span class=k>C</span><span class=ot></span></div><div class="card glass opt" data-o=3 data-i=15.15 data-f=l><span class=k>D</span><span class=ot></span></div></div>
+
+<div class=sc id=s4><h1 class=go data-i=17 data-f=z style="font-size:68px;margin-top:8px">LOCK IN YOUR ANSWER!</h1>
+<svg id=tm width=540 height=540 viewBox="-270 -270 540 540" style="margin:12px 0 18px"><defs><radialGradient id=rg><stop offset=".55" stop-color="#0B2446" stop-opacity=".95"/><stop offset="1" stop-color="#0B2446" stop-opacity=".2"/></radialGradient></defs><circle r=246 fill="url(#rg)"/><g id=tk></g><circle r=200 fill=none stroke="#123A68" stroke-width=26 /><circle id=arcg r=200 fill=none stroke="#39D9FF" stroke-opacity=.25 stroke-width=48 transform="rotate(-90)"/><circle id=arc r=200 fill=none stroke="#39D9FF" stroke-width=26 stroke-linecap=round transform="rotate(-90)"/><text id=num text-anchor=middle y=92 font-size=260 font-weight=900 fill=#fff font-family=Montserrat></text>
+<g id=lk fill=none stroke=#fff stroke-width=20><rect x=-68 y=-14 width=136 height=108 rx=20 fill=#fff stroke=none /><path d="M-44-14v-34a44 44 0 0 1 88 0v34"/><circle cy=34 r=15 fill=#0B2446 stroke=none /></g></svg>
+<div class=mini data-i=17.1><div class="glass opt"><span class=k>A</span><span class=ot></span></div><div class="glass opt"><span class=k>B</span><span class=ot></span></div><div class="glass opt"><span class=k>C</span><span class=ot></span></div><div class="glass opt"><span class=k>D</span><span class=ot></span></div></div></div>
+
+<div class=sc id=s5><svg id=ck width=250 height=250 viewBox="-125 -125 250 250" style="margin-top:4px"><circle r=96 fill="#0E6B52"/><circle id=cr r=96 fill=none stroke="#20DFA5" stroke-width=14 transform="rotate(-90)"/><path id=cp d="M-44 4L-12 36L48-30" fill=none stroke=#fff stroke-width=22 stroke-linecap=round stroke-linejoin=round /></svg>
+<h1 class=gr data-i=23.15 style="font-size:74px;margin:0 0 20px">CORRECT ANSWER</h1>
+<div id=ans class=card data-i=23.35 data-f=z style="background:linear-gradient(150deg,#20DFA5,#0FB583);color:#04172A;box-shadow:0 0 50px rgba(32,223,165,.55),inset 0 3px 0 rgba(255,255,255,.5);text-align:center;font-weight:900;font-size:78px;line-height:90px;padding:34px 20px"></div>
+<div id=key class="card glass" data-i=24 style="position:absolute;top:700px;padding:34px 40px;text-align:center;font-weight:700;font-size:48px;line-height:62px"></div><div class=go data-i=27.3 style="position:absolute;top:1010px;font-size:43px;white-space:nowrap">WELL DONE IF YOU GOT IT RIGHT!</div></div>
+
+<div class=sc id=s6><h1 class=gr data-i=30 style="font-size:70px">RATIONALE</h1>
+<div id=why class="card glass" data-i=30.15 data-f=z style="border-color:#20DFA5;box-shadow:0 0 28px rgba(32,223,165,.4),inset 0 2px 0 rgba(255,255,255,.25);margin-top:16px;padding:42px 42px;font-size:46px;line-height:66px;font-weight:700"></div>
+<div id=pc class="card glass" data-i=33.5 style="margin-top:32px;padding:38px 42px 42px;font-size:46px;line-height:64px;font-weight:700"><div class=go style="font-weight:900;font-size:48px;line-height:62px;margin-bottom:6px">NURSING PRIORITY:</div><span id=pri></span></div>
+<div class=card id=rem data-i=38 data-f=z style="margin-top:32px;background:linear-gradient(150deg,#FFE08F,#FFC23D);color:#07162B;font-weight:900;font-size:47px;line-height:58px;padding:36px 10px;text-align:center"></div></div>
+
+<div class=sc id=s7 style="top:120px;height:1260px;justify-content:center"><div style="position:relative;width:400px;height:400px;margin-bottom:64px"><img id=lg src=logo.png style="width:400px;height:400px;border-radius:50%;box-shadow:0 0 0 6px #fff,0 0 90px rgba(57,217,255,.8)"></div>
+<h1 class=cy data-i=40.25 style="font-size:88px;line-height:100px">KEEP PRACTICING!</h1>
+<div data-i=40.45 style="font-size:46px;line-height:60px;text-align:center;margin:14px 0 40px">MORE CLINICAL QUESTIONS<br>COMING SOON.</div>
+<div id=sub data-i=40.7 data-f=z style="background:linear-gradient(150deg,#FF4B4B,#D9122B);border-radius:70px;font-size:51px;font-weight:900;padding:34px 0;width:900px;text-align:center;white-space:nowrap;box-shadow:0 0 44px rgba(255,60,70,.5)">SUBSCRIBE – DNA INDORE</div>
+<div data-i=40.95 style="font-size:46px;font-weight:900;margin-top:50px;white-space:nowrap">DRISHTI NURSING ACADEMY INDORE</div></div>
+<canvas id=o width=1080 height=1920></canvas>
+<script>
+const $=i=>document.getElementById(i),C=$('c').getContext('2d'),O=$('o').getContext('2d'),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-(1-cl(x))**3,bk=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2},T=2*Math.PI;
+const CUT=[0,3,10,17,23,30,40,43];let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const P=[...Array(80)].map((_,i)=>({x:R()*1080,y:R()*1920,z:.3+R(),v:12+R()*30,p:R()*T,c:i%7==0}));
+const CF=[...Array(70)].map((_,i)=>({a:R()*T,v:350+R()*900,c:['#20DFA5','#39D9FF','#FFD166','#fff'][i%4],r:5+R()*8}));
+['CLINICAL','CHALLENGE'].forEach((w,k)=>$('w'+(k+1)).innerHTML=[...w].map((c,i)=>`<span style="display:inline-block" data-n=${k*3+i}>${c}</span>`).join(''));
+let g='';for(let i=0;i<60;i++)g+=`<line x1=0 y1=-242 x2=0 y2=${i%5?-232:-224} stroke="#39D9FF" stroke-width=${i%5?3:6} stroke-opacity=${i%5?.5:1} transform="rotate(${i*6})"/>`;$('tk').innerHTML=g;
+// static background
+const B=document.createElement('canvas');B.width=1080;B.height=1920;{const b=B.getContext('2d');let q=b.createLinearGradient(0,0,0,1920);q.addColorStop(0,'#07162B');q.addColorStop(.45,'#102B50');q.addColorStop(1,'#07162B');b.fillStyle=q;b.fillRect(0,0,1080,1920);
+for(const[x,y,r,c]of[[900,300,700,'rgba(22,139,255,.30)'],[120,1150,760,'rgba(57,217,255,.16)'],[700,1800,600,'rgba(22,139,255,.22)']]){q=b.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,c);q.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=q;b.fillRect(0,0,1080,1920)}}
+const HX=document.createElement('canvas');HX.width=1300;HX.height=2100;{const b=HX.getContext('2d');b.strokeStyle='rgba(57,217,255,.085)';b.lineWidth=2;const r=52,w=r*Math.sqrt(3);for(let j=0;j<30;j++)for(let i=0;i<16;i++){const x=i*w+(j%2)*w/2,y=j*r*1.5;b.beginPath();for(let k=0;k<7;k++)b.lineTo(x+r*Math.sin(k*T/6),y+r*Math.cos(k*T/6));b.stroke()}}
+const ek=u=>{u=((u%1)+1)%1;let y=0;for(const[c,s,a]of[[.2,.03,-.14],[.36,.012,.14],[.4,.013,-1],[.445,.013,.36],[.66,.045,-.22]])y+=a*Math.exp(-(((u-c)/s)**2));return y};
+const pl=u=>{u=((u%1)+1)%1;return -(Math.exp(-(((u-.28)/.11)**2))+.42*Math.exp(-(((u-.55)/.13)**2)))};
+function trace(c,x0,x1,y,amp,per,t,dur,f,col,lw,full){const w=x1-x0,h=(t/dur%1)*w;for(let pass=0;pass<2;pass++){c.beginPath();let on=0;for(let x=0;x<=w;x+=3){const vis=x<h||x>h+50;if(!vis){on=0;continue}const yy=y+f(x/per)*amp;on?c.lineTo(x0+x,yy):c.moveTo(x0+x,yy);on=1}c.strokeStyle=col;c.lineJoin='round';c.globalAlpha=pass?1:.22;c.lineWidth=pass?lw:lw*3.2;c.stroke()}c.globalAlpha=1;c.fillStyle='#fff';c.beginPath();c.arc(x0+h,y+f(h/per)*amp,lw*1.5,0,T);c.fill()}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function rings(cx,cy,r,t,al){C.save();C.translate(cx,cy);C.strokeStyle='#39D9FF';[[1,.12,3,[]],[.93,.5,10,[r*.5,r*.35,r*.12,r*.3]],[.84,-.35,4,[14,16]],[.7,.22,6,[r*.9,r*.5]]].forEach(([k,w,l,d])=>{C.save();C.rotate(t*w);C.globalAlpha=al;C.lineWidth=l;C.setLineDash(d);C.beginPath();C.arc(0,0,r*k,0,T);C.stroke();C.restore()});C.restore()}
+function bed(t){const a=eo((t-24.6)/2.2),fade=eo((t-23.7)/.5);O.save();O.globalAlpha=fade;O.translate(540,1172);O.lineCap=O.lineJoin='round';
+ const px=60,ang=a*40*Math.PI/180;// pivot of the backrest
+ O.strokeStyle='rgba(57,217,255,.35)';O.lineWidth=3;O.beginPath();O.moveTo(-440,62);O.lineTo(440,62);O.stroke();
+ O.strokeStyle='#8FC4F0';O.lineWidth=12;O.beginPath();O.moveTo(-330,-24);O.lineTo(330,-24);O.moveTo(-230,-24);O.lineTo(-120,36);O.moveTo(230,-24);O.lineTo(120,36);O.moveTo(-250,36);O.lineTo(250,36);O.stroke();
+ for(const x of[-230,230]){O.fillStyle='#07162B';O.strokeStyle='#8FC4F0';O.lineWidth=8;O.beginPath();O.arc(x,46,15,0,T);O.fill();O.stroke()}
+ O.fillStyle='#168BFF';rr(O,-356,-128,20,124,8);O.fill();rr(O,338,-158,20,154,8);O.fill();
+ // support strut
+ if(a>.02){O.strokeStyle='#FFD166';O.lineWidth=9;O.beginPath();O.moveTo(px+60,-26);O.lineTo(px+150*Math.cos(ang),-40-150*Math.sin(ang));O.stroke()}
+ // flat part
+ O.fillStyle='#EAF6FF';rr(O,-324,-74,px+324+8,40,14);O.fill();O.fillStyle='#39D9FF';rr(O,-324,-42,px+324,10,5);O.fill();
+ O.save();O.translate(px,-36);O.rotate(-ang);O.fillStyle='#20DFA5';O.shadowColor='#20DFA5';O.shadowBlur=26*a;rr(O,-6,-38,268,40,14);O.fill();O.shadowBlur=0;O.fillStyle='#fff';rr(O,150,-72,100,36,18);O.fill();O.restore();
+ // arc arrow
+ if(a>.05){O.strokeStyle='#FFD166';O.lineWidth=8;O.setLineDash([16,14]);O.beginPath();O.arc(px,-36,318,-.03,-ang,true);O.stroke();O.setLineDash([]);const x=px+318*Math.cos(ang),y=-36-318*Math.sin(ang);O.save();O.translate(x,y);O.rotate(-ang);O.fillStyle='#FFD166';O.beginPath();O.moveTo(0,-26);O.lineTo(20,8);O.lineTo(-20,8);O.fill();O.restore()}
+ O.restore()}
+function monitor(t){const a=eo((t-3.5)/.5);C.save();C.globalAlpha=a;const y=938+40*(1-a),h=420;C.translate(0,y);
+ rr(C,70,0,940,h,40);C.fillStyle='rgba(4,14,30,.94)';C.fill();C.strokeStyle='#2B6CA8';C.lineWidth=5;C.stroke();
+ C.strokeStyle='rgba(57,217,255,.09)';C.lineWidth=2;for(let x=130;x<1000;x+=48){C.beginPath();C.moveTo(x,20);C.lineTo(x,h-20);C.stroke()}for(let q=48;q<h-10;q+=48){C.beginPath();C.moveTo(90,q);C.lineTo(990,q);C.stroke()}
+ const M=Q.monitor;if(!M){trace(C,110,970,235,150,290,t-3,3,ek,'#39D9FF',8);C.restore();return}trace(C,110,580,300,150,215,t-3,2.6,M.wave=='ecg'?ek:pl,'#39D9FF',7);
+ C.fillStyle='#CFE9FF';C.font='800 46px Montserrat';C.fillText(M.label,112,84);
+ const b=.5+.5*Math.sin((t-3)*T*1.0),cx=795,cy=228;C.lineCap='round';C.lineWidth=26;C.strokeStyle='#16365C';C.beginPath();C.arc(cx,cy,150,Math.PI*.75,Math.PI*2.25);C.stroke();
+ const e=Math.PI*.75+Math.PI*1.5*M.fill*eo((t-3.8)/1.4);C.shadowColor='#FF4B2B';C.shadowBlur=20+26*b;C.strokeStyle='#FF5A36';C.beginPath();C.arc(cx,cy,150,Math.PI*.75,e);C.stroke();
+ C.fillStyle='#FF6A3D';C.textAlign='center';const pc=M.unit=='%',fs=M.value.length>3?74:M.value.length>2?96:118;C.font=`900 ${fs}px Montserrat`;C.fillText(M.value,cx-(pc?22:0),cy+(pc?42:28));C.font=`900 ${pc?54:36}px Montserrat`;pc?C.fillText('%',cx+86,cy+42):C.fillText(M.unit,cx,cy+82);C.restore()}
+// data: *x* cyan, !x! red, ^x^ gold, _x_ green
+const mk=x=>x.replace(/\*([^*]+)\*/g,'<span class=cy>$1</span>').replace(/\^([^^]+)\^/g,'<span class=go style="font-weight:900">$1</span>').replace(/!([^!]+)!/g,'<span class=red style="color:#FF6A3D;font-weight:900">$1</span>').replace(/_([^_]+)_/g,'<span class=gr>$1</span>');
+let Q,REM=38;
+window.setup=(d,tm)=>{Q=d;const bad=[];
+ $('q').innerHTML=mk(d.q);$('stem').innerHTML=mk(d.stem);$('why').innerHTML=mk(d.why);$('pri').innerHTML=mk(d.priority);$('rem').textContent='REMEMBER: '+d.remember;
+ document.querySelectorAll('.ot').forEach((e,i)=>e.textContent=d.o[i%4]);
+ $('ans').textContent='ABCD'[d.c]+'. '+d.o[d.c].replace(/\.$/,'').toUpperCase();
+ if(d.key){$('key').innerHTML='<div class=go style="font-weight:900;margin-bottom:8px">KEY POINT</div>'+mk(d.key)}else $('key').remove();
+ document.querySelectorAll('[data-o]').forEach(e=>e.dataset.i=tm.o[e.dataset.o]);$('pc').dataset.i=tm.pri;$('rem').dataset.i=REM=tm.rem;
+ // shrink text until it fits; report what cannot fit at a readable size
+ const fit=(name,els,ok,min,show)=>{$(show).style.display='flex';for(;;){if(ok())break;const f=parseFloat(getComputedStyle(els[0]).fontSize);if(f<=min){bad.push(name);break}els.forEach(e=>{const g=parseFloat(getComputedStyle(e).fontSize)-1;e.style.lineHeight=g*1.32+'px';e.style.fontSize=g+'px'})}$(show).style.display='none'};
+ const all=x=>[...document.querySelectorAll(x)];
+ fit('q',[$('q')],()=>$('q').offsetTop+$('q').offsetHeight<=645,42,'s2');
+ fit('stem',[$('stem')],()=>$('stem').offsetHeight<=134,40,'s3');
+ fit('options',all('#s3 .ot'),()=>all('#s3 .ot').every(e=>e.offsetHeight<=140&&e.scrollWidth<=745),38,'s3');
+ fit('options (small)',all('#s4 .ot'),()=>all('#s4 .ot').every(e=>e.offsetHeight<=160&&e.scrollWidth<=320),28,'s4');
+ fit('answer',[$('ans')],()=>$('ans').offsetHeight<=264&&$('ans').scrollWidth<=940,48,'s5');
+ if(d.key)fit('key',[$('key')],()=>$('key').offsetHeight<=290,38,'s5');
+ fit('remember',[$('rem')],()=>$('rem').offsetHeight<=190&&$('rem').scrollWidth<=940,38,'s6');
+ fit('why/priority',[$('why'),$('pri')],()=>$('rem').offsetTop+$('rem').offsetHeight<=1100,38,'s6');
+ return bad};
+window.seek=t=>{
+ const k=t>=43?6:CUT.findIndex((c,i)=>t>=c&&t<CUT[i+1]),st=CUT[k];
+ C.drawImage(B,0,0);C.drawImage(HX,-60-30*Math.sin(t*.25),-60-((t*9)%78));
+ if(k==0)rings(540,828,470,t,.55*eo(t/.6));else if(k==6)rings(540,456,300,t,.7);else rings(1010,1180,560,t,.13);
+ for(const p of P){const y=((p.y-p.v*t)%1920+1920)%1920,x=p.x+18*Math.sin(t*.7+p.p);C.globalAlpha=.25+.45*(.5+.5*Math.sin(t*1.6+p.p));C.fillStyle='#39D9FF';if(p.c){const q=9*p.z+5;C.fillRect(x-q,y-q/3,2*q,2*q/3);C.fillRect(x-q/3,y-q,2*q/3,2*q)}else{C.beginPath();C.arc(x,y,3.4*p.z,0,T);C.fill()}}C.globalAlpha=1;
+ trace(C,0,1080,1740,105,270,t,3,ek,k==4||k==5?'#20DFA5':'#39D9FF',6);
+ C.strokeStyle='rgba(57,217,255,.75)';C.lineWidth=5;for(const[x,y,a,b]of[[34,56,1,1],[1046,56,-1,1],[34,1864,1,-1],[1046,1864,-1,-1]]){C.beginPath();C.moveTo(x+70*a,y);C.lineTo(x,y);C.lineTo(x,y+70*b);C.stroke()}
+ if(k==1)monitor(t);
+ if(k==0){trace(C,70,1010,950,125,470,t+.3,3,ek,'#20DFA5',9)}
+ const beat=Math.exp(-((t*1)%1)*5);$('cross').style.transform=`scale(${.88+.14*beat})`;
+ $('hd').style.display=k==6?'none':'flex';$('fn').style.display=k==6?'none':'block';
+ for(let i=1;i<8;i++){const e=$('s'+i);e.style.display=i==k+1?'flex':'none'}
+ const S=$('s'+(k+1)),en=CUT[k+1],out=k==6?0:cl((t-en+.16)/.16);S.style.opacity=1-out;S.style.transform=k==0?`scale(${.86+.14*eo(t/.7)+.05*t/3+out*.25})`:`scale(${1+.04*out})`;
+ S.querySelectorAll('[data-i]').forEach(e=>{const a=+e.dataset.i,u=(t-a)/.42,o=eo(u*1.3),q=1-eo(u),f=e.dataset.f;e.style.opacity=o;e.style.transform=f=='z'?`scale(${.8+.2*bk(u)})`:f=='l'?`translateX(${-160*q}px)`:`translateY(${46*q}px)`});
+ if(k==0)document.querySelectorAll('[data-n]').forEach(e=>{const u=(t+.12-e.dataset.n*.045)/.3;e.style.opacity=eo(u);e.style.transform=`translateY(${50*(1-eo(u))}px) scale(${1.5-.5*eo(u)})`;e.style.textShadow=`0 0 ${24+60*(1-eo(u-.4))}px rgba(57,217,255,.85)`});
+ if(k==1){const b=.5+.5*Math.sin((t-3)*T);document.querySelectorAll('#q .red').forEach(e=>e.style.textShadow=`0 0 ${14+30*b}px rgba(255,80,40,.95)`)}
+ if(k==3){const c=t<18,n=c?0:5-Math.floor(t-18+1e-6),f=c?eo((t-17)/.8):1-(t-18)/5,L=T*200;for(const i of['arc','arcg']){$(i).style.strokeDasharray=`${Math.max(.01,L*f)} ${L*2}`;$(i).style.stroke=n&&n<=2?'#FFD166':'#39D9FF'}$('num').textContent=n||'';$('lk').style.display=c?'block':'none';const fr=(t-18+1e-6)%1;$('num').style.transform=`scale(${1+.32*(1-eo(fr/.35))})`;$('tk').style.transform=`rotate(${t*14}deg)`}
+ O.clearRect(0,0,1080,1920);
+ if(k==4){const L=T*96;$('cr').style.strokeDasharray=`${L*eo((t-23)/.45)} ${L}`;$('cp').style.strokeDasharray=`${150*eo((t-23.25)/.4)} 400`;$('ck').style.transform=`scale(${.6+.4*bk((t-23)/.5)})`;O.globalAlpha=1-cl((t-29.84)/.16);const g0=O.globalAlpha;if(g0==1&&Q.art=='bed')bed(t);
+  const u=t-23;if(u<1.8){for(const p of CF){const d=p.v*eo(u/1.6)*.8;O.globalAlpha=cl(1.8-u);O.fillStyle=p.c;O.beginPath();O.arc(540+Math.cos(p.a)*d,400+Math.sin(p.a)*d+160*u*u,p.r,0,T);O.fill()}O.globalAlpha=cl(1-u/.8);O.strokeStyle='#20DFA5';O.lineWidth=16;O.beginPath();O.arc(540,400,100+900*eo(u/.9),0,T);O.stroke();O.globalAlpha=cl(1-u/.35)*.55;O.fillStyle='#20DFA5';O.fillRect(0,0,1080,1920)}O.globalAlpha=1}
+ if(k==5){const u=t-REM;$('rem').style.boxShadow=`0 0 ${30+30*Math.max(0,Math.sin(u*T))}px rgba(255,209,102,.7)`}
+ if(k==6){const u=t-40;$('lg').style.transform=`scale(${.3+.7*bk(u/.7)}) rotateY(${(1-eo(u/.8))*180}deg)`;$('lg').style.opacity=eo(u/.2);if(u>1)$('sub').style.transform=`scale(${1+.03*Math.sin((u-1)*T)})`;
+  const w=(u-.9)/.7;if(w>0&&w<1){O.save();O.beginPath();O.arc(540,$('lg').getBoundingClientRect().top+200,200,0,T);O.clip();const x=280+w*560,q=O.createLinearGradient(x-90,0,x+90,60);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.5,'rgba(255,255,255,.75)');q.addColorStop(1,'rgba(255,255,255,0)');O.fillStyle=q;O.fillRect(300,0,500,1200);O.restore()}}
+ // light sweep across each cut
+ for(const c of CUT.slice(1,6+1)){const u=(t-c+.16)/.5;if(c<43&&u>0&&u<1){const x=-500+u*2100,q=O.createLinearGradient(x-260,0,x+260,150);q.addColorStop(0,'rgba(57,217,255,0)');q.addColorStop(.5,c==23?'rgba(32,223,165,.55)':'rgba(120,230,255,.5)');q.addColorStop(1,'rgba(57,217,255,0)');O.fillStyle=q;O.fillRect(0,0,1080,1920)}}
+ if(t>42.7){O.fillStyle=`rgba(7,22,43,${cl((t-42.7)/.3)*.0})`;O.fillRect(0,0,1080,1920)}
+};
+</script>

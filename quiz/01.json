@@ -1,0 +1,15 @@
+{
+ "no": "01",
+ "topic": "Fundamentals of Nursing",
+ "q": "A patient admitted to the hospital develops *sudden difficulty in breathing.* !SpO₂\u00a0is\u00a086%.! What should the nurse do ^FIRST?^",
+ "stem": "What should the nurse do ^FIRST?^",
+ "monitor": {"label": "SpO₂", "value": "86", "unit": "%", "fill": 0.86, "wave": "pleth"},
+ "o": ["Administer oral medication.", "Raise the head of the bed.", "Give the patient water.", "Ask the patient to walk."],
+ "c": 1,
+ "art": "bed",
+ "why": "Raising the head of the bed promotes _lung expansion_ and _improves ventilation,_ helping the patient breathe more comfortably.",
+ "priority": "Assess *airway and breathing,* provide *oxygen* as indicated, and urgently *escalate care.*",
+ "remember": "ABCs COME FIRST.",
+ "say": {"why": "This promotes lung expansion and improves ventilation.", "remember": "ABCs come first."},
+ "sources": ["Question and rationale supplied by the academy, 31 December 2026"]
+}

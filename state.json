@@ -3,6 +3,16 @@
  "current_question": "01",
  "current_answer_uploaded": false,
  "history": [
-  {"no": "01", "date": "2026-12-31", "topic": "Obstetric Nursing", "concept": "Magnesium sulfate toxicity: stop the infusion first", "question_video": "T97GWk9YiQ8", "answer_video": null}
- ]
+  {
+   "no": "01",
+   "date": "2026-12-31",
+   "topic": "Obstetric Nursing",
+   "concept": "Magnesium sulfate toxicity: stop the infusion first",
+   "question_video": "T97GWk9YiQ8",
+   "answer_video": null,
+   "style": "classic"
+  }
+ ],
+ "next_style": "quiz",
+ "ready_quiz": "01"
 }
