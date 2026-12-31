@@ -1,0 +1,45 @@
+{
+ "no": "01",
+ "topic": "Obstetric Nursing",
+ "q": "A woman with severe pre-eclampsia is receiving IV magnesium sulfate. Her patellar reflexes are *absent* and her respiratory rate is *10/min.* What should the nurse do *first?*",
+ "o": [
+  "Give calcium gluconate IV",
+  "Slow the infusion rate",
+  "Stop the infusion",
+  "Recheck reflexes in 1 hour"
+ ],
+ "c": 2,
+ "why": [
+  [
+   "Absent patellar reflex",
+   "An early warning sign of magnesium toxicity."
+  ],
+  [
+   "Respiratory rate 10/min",
+   "Below 12/min means the drug is depressing breathing."
+  ],
+  [
+   "First, stop the drug",
+   "Then call the doctor, support breathing and keep the antidote ready."
+  ],
+  [
+   "Antidote",
+   "Calcium gluconate 1 g IV, given slowly."
+  ]
+ ],
+ "not": [
+  "Needed next, after the infusion is stopped.",
+  "Magnesium would still enter the blood.",
+  null,
+  "A delay could lead to respiratory arrest."
+ ],
+ "rem": "Continue magnesium only if reflexes are present, respirations are at least 12/min and urine output is at least 30 mL/hour.",
+ "hook": "Can you spot the danger?",
+ "bag": "MgSO4",
+ "vital": [
+  "RR",
+  "10",
+  "/min"
+ ],
+ "stem": "What should the nurse do first?"
+}
