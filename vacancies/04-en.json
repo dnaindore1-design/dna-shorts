@@ -1,0 +1,48 @@
+{
+ "no": "04-en",
+ "key": "npcil-maps-nurse-a-2026-01",
+ "head": "NPCIL Kalpakkam",
+ "sub": "Nurse/A (Male) Recruitment",
+ "hero": "x",
+ "posts": "1",
+ "posts_label": "Post",
+ "cards": [
+  [
+   "cal",
+   "Form Starts",
+   "29 December 2026"
+  ],
+  [
+   "cal",
+   "Last Date",
+   "18 January 2027, 4 PM"
+  ],
+  [
+   "web",
+   "Form Correction",
+   "See official notice"
+  ],
+  [
+   "age",
+   "Age Limit",
+   "18 to 30 years"
+  ],
+  [
+   "cap",
+   "Qualification",
+   "BSc Nursing or GNM, registered"
+  ],
+  [
+   "org",
+   "Exam Date",
+   "Not announced yet"
+  ]
+ ],
+ "note": "Pay Level 7: ₹44,900 | Fee ₹150 (SC, ST: Nil)",
+ "cta": "Join Nursing Coaching",
+ "checked": "1 January 2027",
+ "sources": [
+  "https://npcilcareers.co.in/MAPSSTSA20261222/documents/Advt.pdf"
+ ],
+ "tag": "Indore | Nursing Vacancy Update"
+}
