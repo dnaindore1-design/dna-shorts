@@ -5,10 +5,14 @@ import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeomet
 import MS from './mesh.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lerp=(a,b,u)=>a+(b-a)*u;
 let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
-const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});
-R.setPixelRatio(1);R.setSize(1080,1920,false);R.toneMapping=THREE.ACESFilmicToneMapping;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:false,preserveDrawingBuffer:true});
+R.setPixelRatio(1);R.setSize(window.RW||1080,(window.RW||1080)*16/9,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;
 const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(60,1080/1920,.05,220);
+const tx=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const rep=(t,x,y=x)=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(x,y);return t};
+const weave=(x)=>rep(tx(256,256,(c,w,h)=>{c.fillStyle='#808080';c.fillRect(0,0,w,h);for(let i=0;i<32;i++)for(let j=0;j<32;j++){const o=(i+j)%2;c.fillStyle=o?`rgba(255,255,255,${.3+rn()*.15})`:`rgba(0,0,0,${.3+rn()*.15})`;c.fillRect(i*8+(o?0:1),j*8+(o?1:0),o?8:6,o?6:8)}}),x);
+const pore=(x)=>rep(tx(512,512,(c,w,h)=>{c.fillStyle='#8a8a8a';c.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const q=rn()*w,z=rn()*h,k=.6+rn()*1.5;c.fillStyle=`rgba(0,0,0,${.1+rn()*.22})`;c.beginPath();c.arc(q,z,k,0,7);c.fill()}for(let i=0;i<900;i++){c.strokeStyle='rgba(0,0,0,.09)';c.beginPath();const q=rn()*w,z=rn()*h;c.moveTo(q,z);c.lineTo(q+rn()*22-11,z+rn()*22-11);c.stroke()}}),x);
 /* ---------- inside the blood vessel ---------- */
 const ves=new THREE.Scene();ves.fog=new THREE.FogExp2(0x5a0410,.034);ves.background=new THREE.Color(0x5a0410);ves.environment=env;ves.environmentIntensity=.22;
 const cx=z=>Math.sin(z*.055)*2.6+Math.sin(z*.021)*3,cy=z=>Math.cos(z*.043)*2.1;
@@ -16,9 +20,9 @@ const LEN=170;{const g=new THREE.CylinderGeometry(5.4,5.4,LEN,110,420,true);g.ro
 for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i)-LEN/2+12;const a=Math.atan2(y,x);
 const n=Math.sin(z*1.15+Math.sin(a*3)*1.3)*.22+Math.sin(a*9+Math.sin(z*.5)*2)*.12+Math.sin(a*5+z*.7)*.16+Math.sin(z*3.1+a*4)*.05+Math.sin(a*17+z*1.9)*.035;
 const r=5.4+n;p.setXYZ(i,Math.cos(a)*r+cx(z),Math.sin(a)*r+cy(z),z)}g.computeVertexNormals();
-ves.add(new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0xb01422,roughness:.5,clearcoat:.5,clearcoatRoughness:.35,side:THREE.BackSide,emissive:0x2a0006})))}
+ves.add(new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({bumpMap:(()=>{const t=tx(1024,1024,(c,w,h)=>{c.fillStyle='#777';c.fillRect(0,0,w,h);for(let i=0;i<5200;i++){const q=rn()*w,z=rn()*h,k=3+rn()*15,g=c.createRadialGradient(q,z,0,q,z,k),u=rn()>.5?255:0;g.addColorStop(0,`rgba(${u},${u},${u},.16)`);g.addColorStop(1,`rgba(${u},${u},${u},0)`);c.fillStyle=g;c.fillRect(q-k,z-k,2*k,2*k)}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,26);return t})(),bumpScale:5,color:0xb01422,roughness:.5,clearcoat:.5,clearcoatRoughness:.35,side:THREE.BackSide,emissive:0x2a0006})))}
 const vl=new THREE.PointLight(0xffd0b8,30,34,1.6),vb=new THREE.PointLight(0xff4a30,90,60,1.5);ves.add(vl,vb,new THREE.HemisphereLight(0xff8a80,0x400010,.5));
-const pts=[],N0=26;for(let i=0;i<=N0;i++){const r=i/N0,h=.5*Math.sqrt(Math.max(0,1-r*r))*(.207+2.003*r*r-1.123*r**4);pts.push(new THREE.Vector2(r,-h*1.25))}
+const pts=[],N0=18;for(let i=0;i<=N0;i++){const r=i/N0,h=.5*Math.sqrt(Math.max(0,1-r*r))*(.207+2.003*r*r-1.123*r**4);pts.push(new THREE.Vector2(r,-h*1.25))}
 for(let i=N0-1;i>=0;i--)pts.push(new THREE.Vector2(pts[i].x,-pts[i].y));
 const rg=new THREE.LatheGeometry(pts,40);
 const fres=(m,c,p=2.2)=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>\n float fr=pow(1.-abs(dot(normalize(vViewPosition),normal)),${p.toFixed(1)});totalEmissiveRadiance+=vec3(${c})*fr;`)};return m};
@@ -57,7 +61,6 @@ function vessel(t,o){const B0=o.b0||0; /* o: speed z position, calm */
 const ward=new THREE.Scene();ward.background=new THREE.Color(0x050b1c);ward.fog=new THREE.Fog(0x050b1c,9,26);ward.environment=env;ward.environmentIntensity=.55;
 const key=new THREE.SpotLight(0xcfe4ff,160,30,.6,.7,1.6);key.position.set(-4,7,7);const red=new THREE.PointLight(0xff1830,60,22,1.5);red.position.set(3.5,2,3);const rim=new THREE.PointLight(0x2f7bff,110,24,1.5);rim.position.set(-4,1,-4);ward.add(key,key.target,red,rim);
 const steel=new THREE.MeshStandardMaterial({color:0xdfe6f0,metalness:1,roughness:.18});
-const tx=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
 const add=(g,m,x=0,y=0,z=0,p=ward)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
 /* back wall with glowing panels */
 for(let i=0;i<26;i++){const w=add(new THREE.PlaneGeometry(.5+rn()*1.6,.12+rn()*.5),new THREE.MeshBasicMaterial({map:puff,color:[0x3f8cff,0x6fd0ff,0xff4050,0xffc46a][i%4],transparent:true,opacity:.25+rn()*.35,blending:THREE.AdditiveBlending,depthWrite:false}),(rn()-.5)*16,(rn()-.5)*15,-8-rn()*6);w.scale.set(2.2,5,1)}
@@ -92,7 +95,7 @@ function screen(t,bad,fix){const g=mg,hr=Math.round(lerp(lerp(82,134,bad),96,fix
 /* patient's forearm with band and cannula */
 const armS=new THREE.Scene();armS.background=new THREE.Color(0x0a1428);armS.environment=env;armS.environmentIntensity=.1;
 const ak=new THREE.SpotLight(0xfff1e0,30,30,.34,.9,1.5);ak.position.set(-5.5,3.5,4.2);ak.target.position.set(-.4,.3,0);const ar=new THREE.PointLight(0xff2038,20,18,1.5);ar.position.set(4,-2,3);const ac=new THREE.PointLight(0x3f8cff,16,18,1.5);ac.position.set(4,4,.6);armS.add(ak,ak.target,ar,ac);
-{const g=new THREE.PlaneGeometry(22,22,220,220),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);const near=Math.exp(-(x*x)/2.2);p.setZ(i,Math.sin(x*1.7+Math.sin(y*.8)*1.6)*.13+Math.sin(x*.9-y*1.5+Math.sin(x*1.9))*.11+Math.sin(y*3.1+x*2.3)*.035-near*.28)}g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x3f6ea8,roughness:.95,envMapIntensity:.4}));m.position.z=-.72;armS.add(m)}
+{const g=new THREE.PlaneGeometry(22,22,220,220),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);const near=Math.exp(-(x*x)/2.2);p.setZ(i,Math.sin(x*1.7+Math.sin(y*.8)*1.6)*.13+Math.sin(x*.9-y*1.5+Math.sin(x*1.9))*.11+Math.sin(y*3.1+x*2.3)*.035-near*.28)}g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x3f6ea8,bumpMap:weave(70),bumpScale:2,roughness:.95,envMapIntensity:.4}));m.position.z=-.72;armS.add(m)}
 const arm=new THREE.Group();armS.add(arm);
 const rad=y=>{const a=.6+.36*sm(.9,-4.6,y);return a+.12*sm(2.1,3.6,y)};const EX=1.16,EZ=.8;
 {const H=150,S=90,pos=[],ix=[];for(let i=0;i<=H;i++){const y=-6.5+12*i/H;for(let j=0;j<=S;j++){const a=j/S*Math.PI*2,R0=rad(y);let x=Math.sin(a)*R0*EX,z=Math.cos(a)*R0*EZ*(1-.18*sm(1.8,3.6,y));const ten=Math.exp(-((x-.12)**2)/.004)*.022*sm(-2,1.5,y)+Math.exp(-((x+.16)**2)/.005)*.02*sm(-2,1.5,y);const vein=Math.exp(-((x-.28-.16*Math.sin(y*1.1))**2)/.0022)*.03+Math.exp(-((x+.34+.1*Math.sin(y*1.5+1))**2)/.002)*.022;if(z>0)z+=ten+vein;x*=1+.004*Math.sin(y*23+a*7);pos.push(x,y,z)}}
@@ -113,19 +116,20 @@ function wardAt(t,o){key.intensity=o.calm?70:46;key.color.set(o.calm?0xe4f4ff:0x
  mon.visible=!!o.mon;if(o.mon){mon.position.set(...o.mon);mon.rotation.set(o.mr?.[0]||0,o.mr?.[1]||0,0);screen(t,o.bad||0,o.fix||0)}
  cam.up.set(Math.sin(o.roll||0),Math.cos(o.roll||0),0);cam.fov=o.fov||42;cam.updateProjectionMatrix();const s=o.shake||0;cam.position.set(o.c[0]+Math.sin(t*23)*.03*s+Math.sin(t*.9)*.05,o.c[1]+Math.cos(t*27)*.03*s+Math.cos(t*.7)*.05,o.c[2]);cam.lookAt(...o.l)}
 /* modelled meshes: gloved hand, patient */
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,GM=n=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b64(MS[n].p)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(b64(MS[n].i)),1));g.computeVertexNormals();return g};
-const handG=new THREE.Group();ward.add(handG);{const a=new THREE.Mesh(GM('hand'),fres(new THREE.MeshPhysicalMaterial({color:0x1746a8,roughness:.46,clearcoat:.3,clearcoatRoughness:.4,envMapIntensity:.55}),'.02,.07,.2',2.8));const c=new THREE.Mesh(GM('sleeve'),new THREE.MeshStandardMaterial({color:0x0f7a68,roughness:.85,side:THREE.DoubleSide}));handG.add(a,c)}handG.visible=false;
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,GM=n=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b64(MS[n].p)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(b64(MS[n].i)),1));g.computeVertexNormals();{const p=g.attributes.position,u=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){u[i*2]=p.getX(i)+p.getZ(i)*.35;u[i*2+1]=p.getY(i)+p.getZ(i)*.8}g.setAttribute('uv',new THREE.BufferAttribute(u,2))}return g};
+const gownT=rep(tx(512,512,(c,w,h)=>{c.fillStyle='#ffffff';c.fillRect(0,0,w,h);for(let i=0;i<8;i++)for(let j=0;j<8;j++){const x=i*64+32+(j%2)*32,y=j*64+32;c.fillStyle='#2e62a0';for(const[a,b]of[[0,-7],[7,0],[0,7],[-7,0]]){c.beginPath();c.arc(x+a,y+b,3.4,0,7);c.fill()}}}),1.9);
+const handG=new THREE.Group();ward.add(handG);{const a=new THREE.Mesh(GM('hand'),fres(new THREE.MeshPhysicalMaterial({color:0x1746a8,bumpMap:pore(2.2),bumpScale:1.1,roughness:.46,clearcoat:.3,clearcoatRoughness:.4,envMapIntensity:.55}),'.02,.07,.2',2.8));const c=new THREE.Mesh(GM('sleeve'),new THREE.MeshStandardMaterial({color:0x0f7a68,bumpMap:weave(7),bumpScale:2,roughness:.9,side:THREE.DoubleSide}));handG.add(a,c)}handG.visible=false;
 /* the whole room with the patient in bed */
 const room=new THREE.Scene();room.background=new THREE.Color(0x07101f);room.fog=new THREE.Fog(0x07101f,9,24);room.environment=env;room.environmentIntensity=.2;
 const rk=new THREE.SpotLight(0xe8f2ff,70,26,.62,.85,1.5);rk.position.set(-2.8,6.5,3.2);rk.target.position.set(0,1,-1);const rr=new THREE.PointLight(0xff1830,0,16,1.5);rr.position.set(2.8,3.4,1.2);const rb=new THREE.PointLight(0x2f7bff,44,18,1.5);rb.position.set(-3.6,2.6,-2.6);const rw=new THREE.PointLight(0xffb46a,16,12,1.6);rw.position.set(3,4.4,-3.4);room.add(rk,rk.target,rr,rb,rw);
 const ra=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);room.add(o);return o},PM=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,...o});
-const pat=new THREE.Group();room.add(pat);const skM=fres(PM(0x7e5540,{roughness:.55,clearcoat:.15,clearcoatRoughness:.5,emissive:0x100402}),'.15,.05,.03',2.6);
-pat.add(new THREE.Mesh(GM('skin'),skM),new THREE.Mesh(GM('hair'),PM(0x0c0908,{roughness:.5})),new THREE.Mesh(GM('gown'),PM(0x5d93c4,{roughness:.9})));const mk=new THREE.Mesh(GM('mask'),PM(0xa8ffe4,{transparent:true,opacity:.42,roughness:.1,clearcoat:1,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:3}));pat.add(mk);
-ra(GM('blanket'),new THREE.MeshStandardMaterial({color:0x8fa6c8,roughness:.92,side:THREE.DoubleSide}));
-ra(new RoundedBoxGeometry(2.9,.5,4.4,5,.14),PM(0xa9b8d0,{roughness:.85}),0,-.22,1.4);{const k=ra(new RoundedBoxGeometry(2.8,.36,2.9,5,.14),PM(0xa9b8d0,{roughness:.85}),0,.62,-1.62);k.rotation.x=.72;const p=ra(new THREE.SphereGeometry(1,48,32),PM(0xc2cee2,{roughness:.9}),0,1.62,-2.28);p.scale.set(.98,.56,.3);p.rotation.x=-.45}
+const pat=new THREE.Group();room.add(pat);const skM=fres(PM(0x7e5540,{bumpMap:pore(3.2),bumpScale:1.3,roughness:.55,clearcoat:.15,clearcoatRoughness:.5,emissive:0x100402}),'.15,.05,.03',2.6);
+pat.add(new THREE.Mesh(GM('skin'),skM),new THREE.Mesh(GM('hair'),PM(0x0c0908,{roughness:.5})),new THREE.Mesh(GM('gown'),PM(0x6fa6d6,{bumpMap:weave(5),bumpScale:1.2,roughness:.92}))),pat.add(new THREE.Mesh(GM('brow'),PM(0x0d0907,{roughness:.7})));const mk=new THREE.Mesh(GM('mask'),PM(0xa8ffe4,{transparent:true,opacity:.42,roughness:.1,clearcoat:1,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:3}));pat.add(mk);
+ra(GM('blanket'),new THREE.MeshStandardMaterial({color:0x8fa6c8,bumpMap:weave(8),bumpScale:2.6,roughness:.94,side:THREE.DoubleSide}));
+ra(new RoundedBoxGeometry(2.9,.5,4.4,5,.14),PM(0xa9b8d0,{roughness:.85}),0,-.22,1.4);{const k=ra(new RoundedBoxGeometry(2.8,.36,2.9,5,.14),PM(0xa9b8d0,{roughness:.85}),0,.62,-1.62);k.rotation.x=.72;const p=ra(new THREE.SphereGeometry(1,48,32),PM(0xc2cee2,{bumpMap:weave(7),bumpScale:.8,roughness:.92}),0,1.62,-2.28);p.scale.set(.98,.56,.3);p.rotation.x=-.45}
 for(const x of[-1.62,1.62]){for(const y of[.35,.62])ra(new THREE.CapsuleGeometry(.035,2.3,6,12),steel,x,y,.5).rotation.x=Math.PI/2;for(const z of[-.6,.5,1.6])ra(new THREE.CylinderGeometry(.03,.03,.75,10),steel,x,.3,z)}
 ra(new RoundedBoxGeometry(3.1,1.5,.14,5,.06),PM(0x2b5b9c,{roughness:.4,clearcoat:.5}),0,1.5,-3);
-{const g=new THREE.PlaneGeometry(16,9,320,4),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*6.2+Math.sin(x*1.3)*1.6)*.17+Math.sin(x*13)*.04)}g.computeVertexNormals();ra(g,new THREE.MeshStandardMaterial({color:0x1b6f8a,roughness:.95,side:THREE.DoubleSide}),0,3.2,-3.9)}
+{const g=new THREE.PlaneGeometry(16,9,320,4),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*6.2+Math.sin(x*1.3)*1.6)*.17+Math.sin(x*13)*.04)}g.computeVertexNormals();ra(g,new THREE.MeshStandardMaterial({color:0x1b6f8a,roughness:.95,bumpMap:weave(60),bumpScale:2,side:THREE.DoubleSide}),0,3.2,-3.9)}
 ra(new THREE.PlaneGeometry(40,40),PM(0x12233a,{roughness:.22,clearcoat:.8,envMapIntensity:.7}),0,-2,0).rotation.x=-Math.PI/2;
 for(const x of[-2.4,2.4]){const l=ra(new THREE.PlaneGeometry(1.5,.5),new THREE.MeshBasicMaterial({color:0xdcefff,fog:false}),x,6.6,-3.7);const h=ra(new THREE.PlaneGeometry(5,3),new THREE.MeshBasicMaterial({map:puff,color:0x4f9dff,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}),x,6.4,-3.6)}
 /* stand with the bag, and the monitor on an arm */
@@ -138,7 +142,7 @@ function roomAt(t,o){const pu=.5+.5*Math.sin(t*15),s=o.sh||0;screen(t,o.bad||0,o
  pat.position.set(Math.sin(t*83)*.014*s,Math.sin(t*2.1)*.008+Math.cos(t*69)*.012*s,0);pat.rotation.z=Math.sin(t*71)*.006*s;rbag.visible=!o.saline;rsal.visible=!!o.saline;rbag.rotation.z=rsal.rotation.z=Math.sin(t*1.7)*.04;rtube.material.color.set(o.saline?0xbfeaff:0xb20c1a);rtube.material.emissive.set(o.saline?0x1a4a66:0x35000a);
  const k=o.shake||0;cam.up.set(Math.sin(o.roll||0),Math.cos(o.roll||0),0);cam.fov=o.fov;cam.updateProjectionMatrix();cam.position.set(o.c[0]+Math.sin(t*23)*.03*k+Math.sin(t*.9)*.03,o.c[1]+Math.cos(t*27)*.03*k,o.c[2]);cam.lookAt(...o.l)}
 const mix=(a,b,u)=>a.map((x,i)=>lerp(x,b[i],u));
-window.draw3d=(t,T)=>{let s=ward;handG.visible=false;const ez=u=>{u=cl(u);return u*u*(3-2*u)};
+let LQ=0;window.draw3d=(t,T)=>{const lq=(t>=T.q&&t<T.ans)||t>=T.rem?1:0;if(lq!=LQ){LQ=lq;const w=(window.RW||1080)/(lq?2:1);R.setSize(w,w*16/9,false)}if(t>T.out+1)t=T.out+1+(t-T.out-1)*.999;let s=ward;handG.visible=false;const ez=u=>{u=cl(u);return u*u*(3-2*u)};
  if(t<T.h1){const u=t/T.h1;wardAt(t,{alarm:1,shake:.5+u,fov:lerp(46,34,u**4),c:mix([2.6,1.4,8.2],[0,2.4,5.6],ez(u)),l:mix([0,2.15,0],[0,2.35,0],ez(u)),roll:.22*(1-u)})}
  else if(t<T.s1){s=ves;vessel(t,{dist:8+(t-T.h1)*34,fov:lerp(112,78,cl((t-T.h1)/.9)),roll:(t-T.h1)*.9})}
  else if(t<T.sh){const u=(t-T.s1)/(T.sh-T.s1);s=room;roomAt(t,{bad:.25*u,alarm:.25,sh:.3,fov:44,c:mix([1.7,4.6,8.6],[.9,3.9,7.2],ez(u)),l:mix([0,2.1,-1],[0,2.05,-1],ez(u))})}
@@ -153,4 +157,6 @@ window.draw3d=(t,T)=>{let s=ward;handG.visible=false;const ez=u=>{u=cl(u);return
  else if(t<T.rem){const u=(t-T.n1)/(T.rem-T.n1);s=room;roomAt(t,{calm:1,saline:1,bad:1,fix:sm(.05,.7,u),fov:44,c:mix([-1.5,4,8.2],[1.2,3.7,7.6],ez(u)),l:[0,1.15,-1]})}
  else {s=ves;vessel(t,{dist:5+(t-T.rem)*5,fov:74,roll:t*.05})}
  R.toneMappingExposure=s===ves?1.0:1.05;R.render(s,cam)};
+const shad=(l,sz,n,f)=>{l.castShadow=true;l.shadow.mapSize.set(sz,sz);l.shadow.camera.near=n;l.shadow.camera.far=f;l.shadow.bias=-.0006;l.shadow.normalBias=.025;l.shadow.radius=5};shad(rk,2048,2,16);shad(ak,2048,2,16);shad(key,2048,2,20);
+for(const s of[room,armS,ward])s.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(m.isMeshBasicMaterial)return;o.receiveShadow=true;o.castShadow=!m.transparent});
 window.ready3d=1;
