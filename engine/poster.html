@@ -26,6 +26,7 @@
 const $=i=>document.getElementById(i),I={cal:'<rect x="8" y="12" width="48" height="44" rx="8"/><path d="M8 26h48M20 6v12M44 6v12M20 38h8M36 38h8M20 47h8"/>',org:'<path d="M8 56h48M14 56V22h36v34M24 22V10h16v12M32 30v14M25 37h14M22 56v-8h20v8"/>',web:'<circle cx="32" cy="32" r="25"/><path d="M7 32h50M32 7c9 8 11 17 11 25s-2 17-11 25M32 7c-9 8-11 17-11 25s2 17 11 25"/>',cap:'<path d="M4 24l28-12 28 12-28 12zM16 30v14c8 7 24 7 32 0V30M60 24v16"/>',age:'<circle cx="32" cy="20" r="11"/><path d="M10 56c2-14 11-20 22-20s20 6 22 20"/>',fee:'<path d="M18 12h30M18 24h30M24 12c18 0 18 22 0 22h-6l24 22"/>'};
 let A=[];
 window.setup=(d,tall)=>{if(tall)document.body.className='tall';const y=tall?{t1:166,t2:378,h:452,hw:890,pi:1076,pn:1222,ft:0}:{t1:150,t2:328,h:396,hw:610,pi:800,pn:934,ft:0};
+if(d.cards.length>3)Object.assign(y,tall?{hw:700,pi:930,pn:1076}:{t2:340,h:412,hw:400,pi:650,pn:784});
 const fit=(e,w,f)=>{e.style.fontSize=f+'px';e.style.lineHeight=f*1.16+'px';while(e.firstChild.offsetWidth>w&&f>50){f-=3;e.style.fontSize=f+'px';e.style.lineHeight=f*1.16+'px'}};
 $('t1').firstChild.textContent=d.head;$('t2').firstChild.textContent=d.sub;fit($('t1'),1010,tall?172:142);fit($('t2'),980,tall?92:74);$('t1').style.top=y.t1+'px';$('t2').style.top=y.t2+'px';
 $('he').src='heroes/'+(d.hero||'x')+'.png';$('he').style.cssText+=`;width:${y.hw}px;margin-left:${-y.hw/2}px;top:${y.h}px`;document.body.style.setProperty('--hy',y.h+y.hw*.44+'px');

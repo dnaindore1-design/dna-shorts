@@ -1,0 +1,52 @@
+{
+ "no": "02",
+ "key": "hwb-nurse-a-1-2026",
+ "keys": [
+  "hwb-nurse-a-1-2026",
+  "npcil-maps-nurse-a-2026-01"
+ ],
+ "head": "परमाणु ऊर्जा नर्स",
+ "sub": "2 नई भर्तियां, फॉर्म शुरू",
+ "hero": "x",
+ "posts": "10",
+ "posts_label": "नर्स पद",
+ "cards": [
+  [
+   "cal",
+   "HWB: 9 पद",
+   "6 जनवरी 2027 तक"
+  ],
+  [
+   "cal",
+   "NPCIL: 1 पद, सिर्फ पुरुष",
+   "18 जनवरी 2027 तक"
+  ],
+  [
+   "cap",
+   "योग्यता",
+   "BSc या GNM*"
+  ],
+  [
+   "age",
+   "आयु",
+   "18 से 30 वर्ष"
+  ],
+  [
+   "fee",
+   "बेसिक वेतन",
+   "₹44,900 (लेवल 7)"
+  ],
+  [
+   "fee",
+   "फीस ₹150",
+   "महिला, SC/ST माफ"
+  ]
+ ],
+ "note": "*HWB में GNM के साथ 1 साल का अनुभव ज़रूरी",
+ "cta": "नर्सिंग भर्ती की तैयारी",
+ "checked": "1 जनवरी 2027",
+ "sources": [
+  "HWB/1/2026 notice PDF from the owner (recruit.barc.gov.in, hwb.gov.in)",
+  "https://npcilcareers.co.in/MAPSSTSA20261222/documents/Advt.pdf"
+ ]
+}

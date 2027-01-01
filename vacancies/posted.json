@@ -4,5 +4,7 @@
  "crpf-si-staff-nurse-2027": {"status": "skip"},
  "nlc-nurse-2026": {"status": "skip"},
  "mp-nhm-staff-nurse-2026-admit-card": {"status": "skip"},
- "norcet-12-dates": {"status": "skip"}
+ "norcet-12-dates": {"status": "skip"},
+ "hwb-nurse-a-1-2026": {"status": "posted", "file": "vacancies/02.json", "video": "-qv3rvvhrfs", "date": "2027-01-01"},
+ "npcil-maps-nurse-a-2026-01": {"status": "posted", "file": "vacancies/02.json", "video": "-qv3rvvhrfs", "date": "2027-01-01"}
 }
