@@ -15,10 +15,9 @@ for b in range(L*2):
     if b%4==0:
         q=n(2.2);e=np.minimum(1,q/.3)*np.minimum(1,(2.2-q)/.5);add(b*.5,e*sum(np.sin(2*np.pi*f*q) for f in c),.04)
 t=np.arange(N)/R;sf.write(o+'.wav',np.tanh(m)*np.minimum(1,(L-t)/1.2),R)
+sys.path.insert(0,H);import poster
 with sync_playwright() as p:
-    b=p.chromium.launch(args=['--allow-file-access-from-files']);g=b.new_page(viewport={'width':1080,'height':1920});g.goto('file://'+H+'/vacancy.html');g.evaluate('document.fonts.ready')
-    ok=g.evaluate('d=>setup(d)',d);g.wait_for_timeout(600);g.evaluate('document.fonts.ready');g.evaluate('seek(10)');g.screenshot(path=o+'.png')
-    if not ok:sys.exit('Too much text: shorten rows or note')
+    b,g=poster.page(p,d,True)
     f=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-i',o+'.wav','-vf','format=yuv420p','-c:v','libx264','-crf','18','-preset','veryfast','-af','loudnorm=I=-16:TP=-2','-ar','48000','-c:a','aac','-b:a','192k','-t',str(L),'-movflags','+faststart',o+'_t.mp4'],stdin=subprocess.PIPE)
     for k in range(30*L):g.evaluate(f'seek({k}/30)');f.stdin.write(g.screenshot(type='jpeg',quality=92))
     f.stdin.close();assert f.wait()==0;os.rename(o+'_t.mp4',o+'.mp4');b.close();print(o+'.mp4')
