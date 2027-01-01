@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 tm=json.load(open('tm.json'))
 def page(p):
     b=p.chromium.launch(args=['--allow-file-access-from-files','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print(m.text[:300]) if m.type=='error' else 0);g.goto('file:///'+__import__('os').getcwd()+'/reel.html');g.evaluate('document.fonts.ready');g.evaluate("Promise.all(['100px A','800 40px P','700 40px P','600 30px P'].map(f=>document.fonts.load(f)))");g.evaluate('boot()');g.evaluate('tm=>init(tm)',tm);return b,g
+    g=b.new_page(viewport={'width':1080,'height':1920});g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print(m.text[:300]) if m.type=='error' else 0);g.goto('file:///'+__import__('os').getcwd()+'/reel.html');g.evaluate('document.fonts.ready');g.evaluate("Promise.all(['100px A','800 40px P','700 40px P','600 30px P'].map(f=>document.fonts.load(f)))");g.evaluate('boot()');print(json.dumps(g.evaluate('tm=>init(tm)',tm)));return b,g
 with sync_playwright() as p:
     if sys.argv[1]=='c':
         from PIL import Image
