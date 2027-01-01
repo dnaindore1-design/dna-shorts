@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(anek-latin.woff2);font-weight:100 800}@font-face{font-family:D;src:url(anek-deva.woff2);font-weight:100 800}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:A,D,Montserrat;color:#10233F;font-weight:700;background:#0B2B5C;position:relative}
+#bg{position:absolute;inset:-60px;background:radial-gradient(circle at 85% 8%,#2F7DE0 0,transparent 42%),radial-gradient(circle at 8% 88%,#0FA38A 0,transparent 40%),#0B2B5C}
+#fr{position:absolute;inset:26px;border:6px solid #FFC93C;border-radius:44px}
+.hd{position:absolute;left:64px;top:70px;width:952px;display:flex;align-items:center;gap:28px;color:#fff}.hd img{width:150px;height:150px;border-radius:50%;border:5px solid #fff}
+.hd b{display:block;font-size:58px;line-height:66px;font-weight:800}.hd i{font-style:normal;font-size:38px;color:#FFC93C}
+#m{position:absolute;left:64px;top:250px;width:952px;height:1180px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+#st{font-size:52px;line-height:60px;font-weight:800;padding:16px 46px 10px;border-radius:60px;color:#fff;background:#E5343D}
+#m.soon #st{background:#FFC93C;color:#10233F}
+#ti{color:#fff;text-align:center;font-weight:800;font-size:92px;line-height:104px;width:100%}
+#po{display:flex;align-items:baseline;gap:22px;color:#FFC93C;font-weight:800;font-size:150px;line-height:150px}#po span{font-size:60px;color:#fff}
+#rw{width:100%;background:#fff;border-radius:38px;padding:14px 40px;font-size:42px;line-height:54px}
+.r{display:flex;gap:26px;padding:20px 0 14px;border-bottom:3px solid #DCE7F5}.r:last-child{border:0}.r b{flex:none;width:230px;color:#1B62C4;font-weight:800}
+#no{width:100%;background:#FFF1C9;border-radius:30px;border-left:14px solid #FFC93C;padding:24px 32px 18px;font-size:40px;line-height:52px}
+.ft{position:absolute;left:64px;top:1452px;width:952px;text-align:center;color:#fff;font-size:34px;line-height:46px;font-weight:600}.ft b{font-size:44px;line-height:56px;font-weight:800;display:block;color:#FFC93C}
+</style><div id=bg></div><div id=fr></div><div class=hd><img src=logo.png><div><b>Drishti Nursing Academy</b><i>Indore | नर्सिंग भर्ती अपडेट</i></div></div>
+<div id=m><div id=st></div><div id=ti></div><div id=po></div><div id=rw></div><div id=no></div></div>
+<div class=ft><b>7000921956</b>101, 102 First Floor, G, Sachanand Complex,<br>Vijay Nagar Square, Indore<br><span id=ck></span></div>
+<script>
+const $=i=>document.getElementById(i),eo=x=>1-(1-Math.min(1,Math.max(0,x)))**3;let A=[];
+window.setup=d=>{const t=(i,x)=>$(i).textContent=x;if(d.soon)$('m').className='soon';t('st',d.status);t('ti',d.title);
+if(d.posts){$('po').innerHTML='<div></div><span></span>';$('po').children[0].textContent=d.posts;$('po').children[1].textContent=d.posts_label||'पद'}else $('po').remove();
+for(const[k,v]of d.rows){const r=document.createElement('div');r.className='r';const b=document.createElement('b'),s=document.createElement('div');b.textContent=k;s.textContent=v;r.append(b,s);$('rw').append(r)}
+if(d.note)t('no',d.note);else $('no').remove();t('ck','जानकारी जाँची गई: '+d.checked);
+const M=$('m'),used=()=>[...M.children].reduce((a,e)=>a+e.offsetHeight,0)+18*(M.children.length-1),f=e=>parseFloat(getComputedStyle(e).fontSize);
+while(($('ti').offsetHeight>216||$('ti').scrollWidth>952)&&f($('ti'))>56){const g=f($('ti'))-2;$('ti').style.fontSize=g+'px';$('ti').style.lineHeight=g*1.14+'px'}
+while(used()>1180&&f($('rw'))>34)for(const e of[$('rw'),$('no')])if(e){const g=f(e)-1;e.style.fontSize=g+'px';e.style.lineHeight=g*1.28+'px'}
+A=[...M.children].flatMap(e=>e.id=='rw'?[e,...e.children]:[e]);return used()<=1180};
+window.seek=t=>{$('bg').style.transform=`translate(${26*Math.sin(t*.5)}px,${26*Math.cos(t*.4)}px)`;
+A.forEach((e,i)=>{const u=eo((t+.35-i*.22)/.5);e.style.opacity=u;e.style.transform=`translateY(${50*(1-u)}px)`});
+if(t>3)$('st').style.transform=`scale(${1+.035*Math.sin(t*4)})`}
+</script>
