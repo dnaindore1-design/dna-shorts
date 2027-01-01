@@ -48,12 +48,36 @@ Copy the shape of `quiz/01.json`. Same rules on topics, history, originality and
 ## 5. Upload
 - `./host.sh` with the day's files in ONE call (for example `./host.sh out/DNA_MCQ_NN_Answer_Rationale.mp4 out/DNA_Quiz_MM.mp4`) prints public links; a second call replaces the first files.
 - Zapier YouTube "Upload Video": answer first, then the question. category 27, privacy public, made_for_kids false, default_language en.
-- Titles: `Answer: <subject>, with Rationale #shorts` and `<Subject>: <short question> #shorts` (max 100 characters). Quiz: `Clinical Challenge: <short question> #shorts`.
-- Description: one line on the video (answer: the correct option; question: "Comment your answer: A, B, C or D. Answer and rationale tomorrow."; quiz: "Did you get it right? Comment your answer." without giving the answer away), then
-  Drishti Nursing Academy, Indore / 101, 102 First Floor, G, Sachanand Complex, Vijay Nagar Square, Indore / Contact: 7000921956, then 4 or 5 hashtags.
+- Title, description and tags: section 6.
 - Add each new Short to `history` with its `style` (`classic` or `quiz`); a quiz entry has `quiz_video` and does not change `current_question` or `current_answer_uploaded`.
 - After each upload, save `state.json` and push to main at once, so a rerun cannot upload it again.
 - Then check that YouTube shows processing succeeded.
+
+## 6. Title, description and tags (owner's request, 1 January 2027: written to be found and watched by more people)
+Everything in English, and true to the video. No invented figures ("99% get this wrong"), no "asked in NORCET" unless a source shows it, no exam name that does not fit the question.
+
+**Title** (max 100 characters, the hook within the first 40 because phones cut the rest): hook + topic in the words students search + exam + `#shorts`. Change the pattern from day to day and do not reuse a title:
+- `SpO₂ 86%! What Will You Do FIRST? 🚨 | NORCET 12 Nursing MCQ #shorts`
+- `Can You Save This Patient? 🤔 Magnesium Toxicity MCQ | Staff Nurse #shorts`
+- `Most Students Get Confused Here 😳 <topic> | Nursing Officer MCQ #shorts` (only for a truly confusing pair)
+- `10 Seconds! Which Drug Is the Antidote? ⏱️ | NORCET MCQ #shorts` (quiz style, which has a countdown)
+- Answer video: `Answer: Why STOP the Infusion First? ✅ <topic> Rationale | NORCET #shorts`
+
+One emoji, at most two. Capitals for one or two words only. Never give the answer away in a question or quiz title. Exam names: NORCET 12 until that exam is over (then the next one), Staff Nurse, Nursing Officer, CHO, RRB, ESIC, DSSSB, MP NHM; use the one or two that fit.
+
+**Description**, in this order:
+1. First line: the question in one sentence with the main search words (topic, "nursing MCQ", exam).
+2. What to do: question "Comment A, B, C or D 👇 Answer with rationale tomorrow."; quiz "Did you get it right? Comment your answer 👇"; answer: the correct option and one line of rationale.
+3. `Useful for NORCET, AIIMS Nursing Officer, RRB, ESIC, DSSSB, Staff Nurse, CHO and MP NHM exam preparation.`
+4. `Subscribe for a new nursing MCQ every day 🔔` An answer video also links its question video: `Question: https://www.youtube.com/shorts/<id>`.
+5. Academy name, address, `Contact: 7000921956`, https://drishtinursingacademyindore.com
+6. 5 or 6 hashtags. YouTube shows up to three beside the title. Always #NORCET #NursingMCQ #NursingOfficer, then #StaffNurse, the subject and the topic (e.g. #ObstetricNursing #MagnesiumSulfate). No unrelated tags such as #trending or #viral; YouTube's rules forbid misleading ones.
+
+**Tags** (the `tags` field of the upload action, 10 to 15, under 450 characters in all): nursing mcq, norcet 12, norcet mcq, nursing officer exam, staff nurse mcq, aiims nursing officer, cho exam, rrb nursing superintendent, mp nhm staff nurse, nursing quiz, <subject>, <topic>, <topic> nursing mcq, drishti nursing academy.
+
+**The video itself** counts most: YouTube goes by how many people stay instead of swiping, and how much they watch. So `hook` and the first words of `q` must put the patient in danger at once, and the shorter version of a text is the better one. Keep classic question Shorts near 30 to 40 seconds where the text allows.
+
+**Learning**: save each title in `history` as `title`. Every Monday read the view and like counts of the Shorts in `history` (videos.list, part statistics), note in `seo_notes` of `state.json` which title pattern, subject and style did best (at least 3 videos each before drawing a conclusion), use more of it, and tell the owner in one line.
 
 ## Limits
 Upload only these videos. Never delete or edit other videos, comments or settings on the channel. If an upload fails, look for the video on the channel before trying once more. On a Zapier task-limit error, stop and report it. Nothing private goes in this public repository.
