@@ -1,0 +1,49 @@
+{
+ "no": "03-en",
+ "key": "hwb-nurse-a-1-2026",
+ "head": "Heavy Water Board",
+ "sub": "Nurse/A Recruitment 2027",
+ "hero": "x",
+ "posts": "9",
+ "posts_label": "Posts",
+ "cards": [
+  [
+   "cal",
+   "Form Starts",
+   "7 December 2026"
+  ],
+  [
+   "cal",
+   "Last Date",
+   "6 January 2027"
+  ],
+  [
+   "web",
+   "Form Correction",
+   "Not allowed after submission"
+  ],
+  [
+   "age",
+   "Age Limit",
+   "18 to 30 years"
+  ],
+  [
+   "cap",
+   "Qualification",
+   "BSc Nursing, or GNM + 1 yr exp."
+  ],
+  [
+   "org",
+   "Exam Date",
+   "Not announced yet"
+  ]
+ ],
+ "note": "Pay Level 7: ₹44,900 | Fee ₹150 (Women, SC, ST: Nil)",
+ "cta": "Join Nursing Coaching",
+ "checked": "1 January 2027",
+ "sources": [
+  "https://www.hwb.gov.in/recruitment-advertisement",
+  "https://hwb.gov.in/sites/default/files/2026-12/hwb_advt._hwb-1-2026_04.12.2026_final_uploaded.pdf"
+ ],
+ "tag": "Indore | Nursing Vacancy Update"
+}
