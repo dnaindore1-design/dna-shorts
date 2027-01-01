@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import MS from './mesh.js';
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},lerp=(a,b,u)=>a+(b-a)*u;
 let sd=7;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
 const R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true,preserveDrawingBuffer:true});
@@ -111,20 +112,45 @@ function wardAt(t,o){key.intensity=o.calm?70:46;key.color.set(o.calm?0xe4f4ff:0x
  const ph=(t*(o.saline?1.6:2.6))%1;drop.visible=closed<.5;drop.position.y=.5-.68*ph*ph;drop.scale.set(1-.15*ph,1+.45*ph,1-.15*ph);
  mon.visible=!!o.mon;if(o.mon){mon.position.set(...o.mon);mon.rotation.set(o.mr?.[0]||0,o.mr?.[1]||0,0);screen(t,o.bad||0,o.fix||0)}
  cam.up.set(Math.sin(o.roll||0),Math.cos(o.roll||0),0);cam.fov=o.fov||42;cam.updateProjectionMatrix();const s=o.shake||0;cam.position.set(o.c[0]+Math.sin(t*23)*.03*s+Math.sin(t*.9)*.05,o.c[1]+Math.cos(t*27)*.03*s+Math.cos(t*.7)*.05,o.c[2]);cam.lookAt(...o.l)}
+/* modelled meshes: gloved hand, patient */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer,GM=n=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b64(MS[n].p)),3));g.setIndex(new THREE.BufferAttribute(new Uint32Array(b64(MS[n].i)),1));g.computeVertexNormals();return g};
+const handG=new THREE.Group();ward.add(handG);{const a=new THREE.Mesh(GM('hand'),fres(new THREE.MeshPhysicalMaterial({color:0x1746a8,roughness:.46,clearcoat:.3,clearcoatRoughness:.4,envMapIntensity:.55}),'.02,.07,.2',2.8));const c=new THREE.Mesh(GM('sleeve'),new THREE.MeshStandardMaterial({color:0x0f7a68,roughness:.85,side:THREE.DoubleSide}));handG.add(a,c)}handG.visible=false;
+/* the whole room with the patient in bed */
+const room=new THREE.Scene();room.background=new THREE.Color(0x07101f);room.fog=new THREE.Fog(0x07101f,9,24);room.environment=env;room.environmentIntensity=.2;
+const rk=new THREE.SpotLight(0xe8f2ff,70,26,.62,.85,1.5);rk.position.set(-2.8,6.5,3.2);rk.target.position.set(0,1,-1);const rr=new THREE.PointLight(0xff1830,0,16,1.5);rr.position.set(2.8,3.4,1.2);const rb=new THREE.PointLight(0x2f7bff,44,18,1.5);rb.position.set(-3.6,2.6,-2.6);const rw=new THREE.PointLight(0xffb46a,16,12,1.6);rw.position.set(3,4.4,-3.4);room.add(rk,rk.target,rr,rb,rw);
+const ra=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);room.add(o);return o},PM=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,...o});
+const pat=new THREE.Group();room.add(pat);const skM=fres(PM(0x7e5540,{roughness:.55,clearcoat:.15,clearcoatRoughness:.5,emissive:0x100402}),'.15,.05,.03',2.6);
+pat.add(new THREE.Mesh(GM('skin'),skM),new THREE.Mesh(GM('hair'),PM(0x0c0908,{roughness:.5})),new THREE.Mesh(GM('gown'),PM(0x5d93c4,{roughness:.9})));const mk=new THREE.Mesh(GM('mask'),PM(0xa8ffe4,{transparent:true,opacity:.42,roughness:.1,clearcoat:1,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:3}));pat.add(mk);
+ra(GM('blanket'),new THREE.MeshStandardMaterial({color:0x8fa6c8,roughness:.92,side:THREE.DoubleSide}));
+ra(new RoundedBoxGeometry(2.9,.5,4.4,5,.14),PM(0xa9b8d0,{roughness:.85}),0,-.22,1.4);{const k=ra(new RoundedBoxGeometry(2.8,.36,2.9,5,.14),PM(0xa9b8d0,{roughness:.85}),0,.62,-1.62);k.rotation.x=.72;const p=ra(new THREE.SphereGeometry(1,48,32),PM(0xc2cee2,{roughness:.9}),0,1.62,-2.28);p.scale.set(.98,.56,.3);p.rotation.x=-.45}
+for(const x of[-1.62,1.62]){for(const y of[.35,.62])ra(new THREE.CapsuleGeometry(.035,2.3,6,12),steel,x,y,.5).rotation.x=Math.PI/2;for(const z of[-.6,.5,1.6])ra(new THREE.CylinderGeometry(.03,.03,.75,10),steel,x,.3,z)}
+ra(new RoundedBoxGeometry(3.1,1.5,.14,5,.06),PM(0x2b5b9c,{roughness:.4,clearcoat:.5}),0,1.5,-3);
+{const g=new THREE.PlaneGeometry(16,9,320,4),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,Math.sin(x*6.2+Math.sin(x*1.3)*1.6)*.17+Math.sin(x*13)*.04)}g.computeVertexNormals();ra(g,new THREE.MeshStandardMaterial({color:0x1b6f8a,roughness:.95,side:THREE.DoubleSide}),0,3.2,-3.9)}
+ra(new THREE.PlaneGeometry(40,40),PM(0x12233a,{roughness:.22,clearcoat:.8,envMapIntensity:.7}),0,-2,0).rotation.x=-Math.PI/2;
+for(const x of[-2.4,2.4]){const l=ra(new THREE.PlaneGeometry(1.5,.5),new THREE.MeshBasicMaterial({color:0xdcefff,fog:false}),x,6.6,-3.7);const h=ra(new THREE.PlaneGeometry(5,3),new THREE.MeshBasicMaterial({map:puff,color:0x4f9dff,transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}),x,6.4,-3.6)}
+/* stand with the bag, and the monitor on an arm */
+ra(new THREE.CylinderGeometry(.04,.04,8,16),steel,1.95,2,-1.5);ra(new THREE.CapsuleGeometry(.03,.8,6,10),steel,1.95,5.72,-1.5).rotation.z=Math.PI/2;
+const rbag=new THREE.Group(),rsal=new THREE.Group();rbag.add(bag.clone());rsal.add(sal.clone());for(const o of[rbag,rsal]){o.children[0].position.set(0,0,0);o.scale.setScalar(.52);o.position.set(1.62,4.72,-1.45);room.add(o)}
+const rt=new THREE.CatmullRomCurve3([V(1.62,3.85,-1.45),V(1.62,3.2,-1.42),V(1.72,2.1,-1.1),V(1.5,1.15,-.6),V(1.05,1.02,-.2),V(.84,.84,.05)]);const rtube=ra(new THREE.TubeGeometry(rt,70,.03,10),PM(0xb20c1a,{roughness:.15,clearcoat:1,emissive:0x35000a}));const rch=ra(new THREE.CylinderGeometry(.1,.09,.42,20),PM(0xffffff,{transparent:true,opacity:.35,roughness:.05,clearcoat:1}),1.62,3.62,-1.45);
+const rmon=new THREE.Group();room.add(rmon);{const a=new THREE.Mesh(new RoundedBoxGeometry(3.9,3,.45,6,.16),PM(0x182238,{roughness:.38,clearcoat:.6}));const p=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.7),new THREE.MeshBasicMaterial({map:mt,toneMapped:false}));p.position.z=.235;rmon.add(a,p)}rmon.scale.setScalar(.56);rmon.position.set(-1.28,3.62,-2);rmon.rotation.y=.2;ra(new THREE.CylinderGeometry(.05,.05,6,14),steel,-1.75,1,-2.2);
+{const c=new THREE.CatmullRomCurve3([V(.12,1.76,-1.29),V(.22,1.6,-.93),V(.55,1.47,-.82),V(1.05,1.25,-1.2),V(1.75,.8,-2.4)]);ra(new THREE.TubeGeometry(c,50,.022,8),PM(0x9fe8d8,{transparent:true,opacity:.7,roughness:.2,clearcoat:1}))}
+function roomAt(t,o){const pu=.5+.5*Math.sin(t*15),s=o.sh||0;screen(t,o.bad||0,o.fix||0);rr.intensity=(o.alarm||0)*(6+46*pu);rk.intensity=o.calm?28:lerp(26,15,o.alarm||0);rk.color.set(o.calm?0xeafff6:0xe8f2ff);rb.color.set(o.calm?0x20d0a8:0x2f7bff);
+ pat.position.set(Math.sin(t*83)*.014*s,Math.sin(t*2.1)*.008+Math.cos(t*69)*.012*s,0);pat.rotation.z=Math.sin(t*71)*.006*s;rbag.visible=!o.saline;rsal.visible=!!o.saline;rbag.rotation.z=rsal.rotation.z=Math.sin(t*1.7)*.04;rtube.material.color.set(o.saline?0xbfeaff:0xb20c1a);rtube.material.emissive.set(o.saline?0x1a4a66:0x35000a);
+ const k=o.shake||0;cam.up.set(Math.sin(o.roll||0),Math.cos(o.roll||0),0);cam.fov=o.fov;cam.updateProjectionMatrix();cam.position.set(o.c[0]+Math.sin(t*23)*.03*k+Math.sin(t*.9)*.03,o.c[1]+Math.cos(t*27)*.03*k,o.c[2]);cam.lookAt(...o.l)}
 const mix=(a,b,u)=>a.map((x,i)=>lerp(x,b[i],u));
-window.draw3d=(t,T)=>{let s=ward;const ez=u=>{u=cl(u);return u*u*(3-2*u)};
- if(t<1.7){const u=t/1.7;wardAt(t,{alarm:1,shake:.5+u,fov:lerp(46,34,u**4),c:mix([2.6,1.4,8.2],[0,2.4,5.6],ez(u)),l:mix([0,2.15,0],[0,2.35,0],ez(u)),roll:.22*(1-u)})}
- else if(t<T.s1){s=ves;vessel(t,{dist:8+(t-1.7)*34,fov:lerp(112,78,cl((t-1.7)/.9)),roll:(t-1.7)*.9})}
- else if(t<T.sh){const u=(t-T.s1)/(T.sh-T.s1);wardAt(t,{bad:sm(.3,1,u)*.3,alarm:.2,mon:[.1,-1.55,1.1],mr:[-.05,-.1],c:mix([-2.8,1.9,12.2],[-1.1,1,11.2],ez(u)),l:[.05,-.55,0],fov:46})}
- else if(t<T.s2){const u=(t-T.sh)/(T.s2-T.sh);s=armS;armAt(t,{sh:1,alarm:.6,fov:44,ry:-.25+.25*u,c:mix([1.4,-1.8,9.4],[.2,-.6,8.3],ez(u)),l:mix([0,-.1,0],[0,.1,0],ez(u))})}
+window.draw3d=(t,T)=>{let s=ward;handG.visible=false;const ez=u=>{u=cl(u);return u*u*(3-2*u)};
+ if(t<T.h1){const u=t/T.h1;wardAt(t,{alarm:1,shake:.5+u,fov:lerp(46,34,u**4),c:mix([2.6,1.4,8.2],[0,2.4,5.6],ez(u)),l:mix([0,2.15,0],[0,2.35,0],ez(u)),roll:.22*(1-u)})}
+ else if(t<T.s1){s=ves;vessel(t,{dist:8+(t-T.h1)*34,fov:lerp(112,78,cl((t-T.h1)/.9)),roll:(t-T.h1)*.9})}
+ else if(t<T.sh){const u=(t-T.s1)/(T.sh-T.s1);s=room;roomAt(t,{bad:.25*u,alarm:.25,sh:.3,fov:44,c:mix([1.7,4.6,8.6],[.9,3.9,7.2],ez(u)),l:mix([0,2.1,-1],[0,2.05,-1],ez(u))})}
+ else if(t<T.s2){const u=(t-T.sh)/(T.s2-T.sh);s=room;roomAt(t,{bad:.5,alarm:1,sh:1.6,shake:.5,fov:36,c:mix([1.7,3,4],[.95,2.9,3],ez(u)),l:mix([.1,1.3,-1.3],[.06,1.5,-1.6],ez(u)),roll:.05})}
  else if(t<T.q){const u=(t-T.s2)/(T.q-T.s2);wardAt(t,{bad:lerp(.45,1,cl(u*1.5)),alarm:1,shake:.35+u*.5,mon:[0,.35,1],mr:[0,.2-.32*u],c:mix([1.5,-.1,9.9],[-.4,.4,9],ez(u)),l:[0,.35,.8],fov:46,roll:.08*Math.sin(u*3)})}
- else if(t<T.cd){const u=(t-T.q)/(T.cd-T.q);wardAt(t,{bad:1,alarm:.9,mon:[0,-4.5,.5],c:mix([2.4,1.6,7.2],[-2.2,2.4,6.4],ez(u)),l:[0,1.7,0],fov:50})}
+ else if(t<T.cd){const u=(t-T.q)/(T.cd-T.q);s=room;roomAt(t,{bad:1,alarm:.9,sh:.8,fov:46,c:mix([-1.6,3.4,7],[1.3,4,7.4],ez(u)),l:[0,1.9,-1]})}
  else if(t<T.st){const e=Math.min(t,T.ans),u=(e-T.cd)/(T.ans-T.cd);s=ves;vessel(t,{dist:12+(e-T.cd)*(13+u*9)+Math.max(0,t-T.ans)*4,fov:lerp(74,96,u*u)-12*sm(T.ans,T.ans+.3,t),roll:u*1.2})}
- else if(t<T.w1){const d=t-T.st,u=d/(T.w1-T.st);wardAt(t,{calm:d>.3,alarm:d<.3?1:0,close:sm(.15,.5,d),c:mix([1.1,-.5,3.9],[.55,-1.05,3.1],ez(u)),l:mix([0,-.55,0],[0,-.85,0],ez(u)),fov:44,shake:Math.max(0,1-d*3)*2})}
+ else if(t<T.w1){const d=t-T.st,u=d/(T.w1-T.st),g=sm(-.1,.3,d),cz=sm(.38,.72,d);wardAt(t,{calm:d>.72,alarm:d<.72?.8:0,close:cz,c:mix([.9,-.7,4.6],[.5,-1.05,4.0],ez(u)),l:mix([.25,-.85,0],[.3,-1.0,0],ez(u)),fov:44,shake:Math.max(0,1-Math.abs(d-.72)*4)*1.5});handG.visible=true;handG.position.set(lerp(2.6,0,g)+.02*Math.sin(t*3),-1.3+lerp(-.9,0,g)-.06*cz,lerp(.5,0,g));handG.rotation.z=lerp(-.35,-.03,g)-.05*cz}
  else if(t<T.bg){const u=(t-T.w1)/(T.bg-T.w1);s=armS;armAt(t,{sh:.25,alarm:.15,fov:38,ry:.3-.35*u,c:mix([-1.6,-.4,8],[-.5,.4,6],ez(u)),l:mix([-.5,.7,0],[-.62,.8,0],ez(u))})}
- else if(t<T.v){const u=(t-T.bg)/(T.v-T.bg);wardAt(t,{alarm:.5,fov:34,c:mix([2,2.6,6.6],[.3,3,5.2],ez(u)),l:[0,2.75,0],nodrip:0,roll:-.08*(1-u)})}
+ else if(t<T.v){const u=(t-T.bg)/(T.v-T.bg);wardAt(t,{alarm:.5,fov:34,c:mix([2,2.6,6.6],[.3,3,5.2],ez(u)),l:[0,2.75,0],roll:-.08*(1-u)})}
  else if(t<T.n1){s=ves;vessel(t,{dist:20+(t-T.v)*1.6,fov:66,burst:1,b0:T.v,clear:1,roll:Math.sin(t*.5)*.06})}
- else if(t<T.rem){const u=(t-T.n1)/(T.rem-T.n1);wardAt(t,{calm:1,saline:1,c:mix([-1.9,2.6,8],[1.5,2.2,7.4],ez(u)),l:[0,2.1,0],fov:50})}
+ else if(t<T.rem){const u=(t-T.n1)/(T.rem-T.n1);s=room;roomAt(t,{calm:1,saline:1,bad:1,fix:sm(.05,.7,u),fov:44,c:mix([-1.5,4,8.2],[1.2,3.7,7.6],ez(u)),l:[0,1.15,-1]})}
  else {s=ves;vessel(t,{dist:5+(t-T.rem)*5,fov:74,roll:t*.05})}
  R.toneMappingExposure=s===ves?1.0:1.05;R.render(s,cam)};
 window.ready3d=1;
