@@ -18,6 +18,9 @@
 #no{left:36px;width:1008px;background:#FFD24A;color:#2A1600;border-radius:22px;text-align:center;font-size:33px;line-height:44px;padding:12px 20px 10px;font-weight:800}
 #ft{left:0;width:1080px;background:linear-gradient(90deg,#B80A22,#E5283C 50%,#B80A22);text-align:center;padding:12px 0 14px;border-top:6px solid #FFC02E}
 #ft b{font-size:45px;line-height:56px;font-weight:800;display:block}#ft b em{font-style:normal;color:#FFE27A}#ft i{font-style:normal;font-size:27px;line-height:36px;font-weight:600;display:block}
+/* six-card layout (d.cards has 6) and square 1:1 */
+body.six .c{padding:12px 8px 6px}body.six .c svg{width:40px;height:40px;margin-bottom:2px}body.six .c i{font-size:28px;line-height:34px}body.six .c b{font-size:30px;line-height:37px}body.six #pn{gap:12px}
+body.sq{height:1080px}body.sq #hd{height:122px}body.sq #hd img{width:104px;height:104px}body.sq #pill b{font-size:78px;line-height:92px}body.sq #pill span{font-size:44px}body.sq #no{font-size:30px;line-height:38px;padding:8px 16px 6px}body.sq #ft{padding:6px 0 8px}body.sq #ft b{font-size:38px;line-height:46px}body.sq #ft i{font-size:24px;line-height:30px}body.sq .c{padding:12px 8px 8px}body.sq .c i{font-size:30px;line-height:38px}body.sq .c b{font-size:33px;line-height:41px}
 </style><div id=bg class=abs></div><div id=ray class=abs></div><div id=bo></div>
 <div id=hd class=abs><img src=logo.png><div><b>DRISHTI NURSING ACADEMY</b><i>इंदौर | नर्सिंग भर्ती अपडेट</i></div></div>
 <div id=t1 class=abs><span></span></div><div id=t2 class=abs><span></span></div><img id=he class=abs><div id=pill class=abs><b></b><span></span></div><div id=pn class=abs></div><div id=no class=abs></div>
@@ -25,14 +28,14 @@
 <script>
 const $=i=>document.getElementById(i),I={cal:'<rect x="8" y="12" width="48" height="44" rx="8"/><path d="M8 26h48M20 6v12M44 6v12M20 38h8M36 38h8M20 47h8"/>',org:'<path d="M8 56h48M14 56V22h36v34M24 22V10h16v12M32 30v14M25 37h14M22 56v-8h20v8"/>',web:'<circle cx="32" cy="32" r="25"/><path d="M7 32h50M32 7c9 8 11 17 11 25s-2 17-11 25M32 7c-9 8-11 17-11 25s2 17 11 25"/>',cap:'<path d="M4 24l28-12 28 12-28 12zM16 30v14c8 7 24 7 32 0V30M60 24v16"/>',age:'<circle cx="32" cy="20" r="11"/><path d="M10 56c2-14 11-20 22-20s20 6 22 20"/>',fee:'<path d="M18 12h30M18 24h30M24 12c18 0 18 22 0 22h-6l24 22"/>'};
 let A=[];
-window.setup=(d,tall)=>{if(tall)document.body.className='tall';const y=tall?{t1:166,t2:378,h:452,hw:890,pi:1076,pn:1222,ft:0}:{t1:150,t2:328,h:396,hw:610,pi:800,pn:934,ft:0};
+window.setup=(d,tall,sq)=>{const six=d.cards.length>3,B=document.body.classList,BH=sq?1080:1350;if(tall)B.add('tall');if(six)B.add('six');if(sq)B.add('sq');const y=sq?{t1:100,t2:266,h:350,hw:190,pi:372,pn:508}:six?(tall?{t1:166,t2:366,h:448,hw:560,pi:850,pn:1000}:{t1:150,t2:342,h:440,hw:330,pi:520,pn:742}):tall?{t1:166,t2:378,h:452,hw:890,pi:1076,pn:1222,ft:0}:{t1:150,t2:328,h:396,hw:610,pi:800,pn:934,ft:0};
 const fit=(e,w,f)=>{e.style.fontSize=f+'px';e.style.lineHeight=f*1.16+'px';while(e.firstChild.offsetWidth>w&&f>50){f-=3;e.style.fontSize=f+'px';e.style.lineHeight=f*1.16+'px'}};
-$('t1').firstChild.textContent=d.head;$('t2').firstChild.textContent=d.sub;fit($('t1'),1010,tall?172:142);fit($('t2'),980,tall?92:74);$('t1').style.top=y.t1+'px';$('t2').style.top=y.t2+'px';
-$('he').src='heroes/'+(d.hero||'x')+'.png';$('he').style.cssText+=`;width:${y.hw}px;margin-left:${-y.hw/2}px;top:${y.h}px`;document.body.style.setProperty('--hy',y.h+y.hw*.44+'px');
+$('t1').firstChild.textContent=d.head;$('t2').firstChild.textContent=d.sub;fit($('t1'),1010,tall?172:sq?118:142);fit($('t2'),980,tall?92:sq?62:74);$('t1').style.top=y.t1+'px';$('t2').style.top=y.t2+'px';
+$('he').src='heroes/'+(d.hero||'x')+'.png';$('he').style.cssText+=`;width:${y.hw}px;margin-left:${-y.hw/2}px;top:${y.h}px`;if(six&&!tall)$('he').style.left='21%';document.body.style.setProperty('--hy',y.h+y.hw*.44+'px');
 if(d.posts){$('pill').children[0].textContent=d.posts;$('pill').children[1].textContent=d.posts_label||'पद';$('pill').style.top=y.pi+'px'}else $('pill').remove();
 for(const[k,l,v]of d.cards){const c=document.createElement('div');c.className='c';c.innerHTML=`<svg viewBox="0 0 64 64" fill="none" stroke="#1668D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg><i></i><b></b>`;c.children[1].textContent=l;c.children[2].textContent=v;$('pn').append(c)}
 $('pn').style.top=y.pn+'px';$('no').textContent=d.note;$('ft').children[0].innerHTML='<span></span> <em>7000921956</em>';$('ft').querySelector('span').textContent=d.cta;
-if(tall){$('no').style.top=y.pn+$('pn').offsetHeight+14+'px';$('ft').style.top=Math.max(y.pn+$('pn').offsetHeight+$('no').offsetHeight+30,0)+'px'}else{$('ft').style.bottom=0;$('no').style.top=1350-$('ft').offsetHeight-$('no').offsetHeight-12+'px'}
+if(tall){$('no').style.top=y.pn+$('pn').offsetHeight+14+'px';$('ft').style.top=Math.max(y.pn+$('pn').offsetHeight+$('no').offsetHeight+30,0)+'px'}else{$('ft').style.bottom=0;$('no').style.top=BH-$('ft').offsetHeight-$('no').offsetHeight-12+'px'}
 let s=9;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<26;i++){const b=document.createElement('div'),z=14+r()*54;b.className='abs bk';b.style.cssText=`width:${z}px;height:${z}px;left:${r()*1080}px;top:${170+r()*(tall?1700:800)}px;opacity:${.25+r()*.5}`;$('bo').append(b)}
 A=['t1','t2','he','pill','pn','no','ft'].map($).filter(Boolean);
 const q=e=>e.getBoundingClientRect(),n=q($('no')),p=q($('pn')),f=q($('ft')),bad=[];if(p.bottom>n.top)bad.push('cards');if(n.bottom>f.top)bad.push('note');if(tall&&f.bottom>1690)bad.push('height');return bad};
