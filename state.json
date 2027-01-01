@@ -11,8 +11,16 @@
    "question_video": "T97GWk9YiQ8",
    "answer_video": "f_uXmDI9Lrk",
    "style": "classic"
+  },
+  {
+   "no": "01",
+   "date": "2027-01-01",
+   "topic": "Fundamentals of Nursing",
+   "concept": "Sudden dyspnoea with SpO2 86%: raise the head of the bed first",
+   "quiz_video": "Cjq0MtPngtY",
+   "style": "quiz"
   }
  ],
- "next_style": "quiz",
- "ready_quiz": "01"
+ "next_style": "classic",
+ "ready_quiz": null
 }
