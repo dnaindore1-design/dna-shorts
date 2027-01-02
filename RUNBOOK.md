@@ -1,6 +1,6 @@
 # Daily nursing Shorts: Drishti Nursing Academy, Indore
 
-Since 2 January 2027 (owner's order) every day at 6 PM India time, all Public, on YouTube and on Instagram (@dnaindore), and on the Facebook Page when it is connected:
+Since 2 January 2027 (owner's order) every day at 6 PM India time, all Public. **YouTube gets all three; Instagram (@dnaindore), and the Facebook Page when it is connected, get two: the quiz and the reel.** The classic question and its answer go only on YouTube.
 - **classic**: one colourful question Short; its answer and rationale go up the next day (sections 2 and 3).
 - **quiz**: one 43-second navy/cyan "Clinical Challenge" with question, countdown, answer and rationale in one video (section 3b).
 - **reel**: one 3D clinical scenario Reel. It has its own guide, `reel/README.md`, and its own scheduled task.
