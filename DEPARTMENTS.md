@@ -61,11 +61,8 @@ How to use it
 ## Leads to check first (last updated 2 January 2027, not confirmed)
 Remove a lead when it is confirmed, rejected or past its last date.
 - Hooghly (West Bengal) staff nurse, 95 of 255 posts: a job site says form from 4 January, registration to 19 January, final form to 21 January, age up to 40, West Bengal Nursing Council registration. wbhealth.gov.in and hooghly.nic.in did not open on 2 January. Check first.
-- NITHR/ICMR Jabalpur, Advt 07/2026-27, walk-in 9 January 2027, 9 am. The official vacancies page (nithr.icmr.org.in/vacancies.php) lists Nurse-III 1 and Staff Nurse 2. The notice PDF is a scan without text: qualification, age and pay not read.
-- Meghalaya contractual staff nurse, last date 5 January 5 pm. The official site lists the advertisement (16 December) and addendum (23 December); the PDFs did not open. Job sites say 713 posts, Meghalaya domicile only.
-- NHM Alappuzha (Kerala) staff nurse, 35 posts, 15 January (job site). The official page lists the notice of 21 December; the PDF did not open.
-- NHM Sindhudurg (Maharashtra) nursing staff and assistant matron, 5 posts, 5 January; IIM Raipur staff nurse, 1 post, 4 January (official page confirms the date only); JIPMER project nurse III, 1 post, 10 January; IPGMER Kolkata project nurse III, 4 posts, walk-in 13 January. Notices not read.
-- UKMSSB Uttarakhand nursing tutor, 30 posts, 23 December to 12 January 5 pm: official notice read (BSc or Post Basic BSc Nursing with 1 year of experience, age 22 to 42). A teaching post, so not added; the owner was asked on 2 January.
+- NITHR/ICMR Jabalpur walk-in 9 January (Nurse-III 1, Staff Nurse 2): on the website without qualification and age, because the notice PDF is a scan. Owner asked to send screenshots of it. No poster until that is read.
+- NHM Sindhudurg (Maharashtra), 5 posts, 5 January, and IPGMER Kolkata project nurse III, 4 posts, walk-in 13 January: both notices are scans without text. IIM Raipur staff nurse, 4 January: on the website with the date only, its PDF does not allow automated reading. Owner was asked for screenshots.
 - NPCIL Nurse/A: does the notice ask for 60% marks? Sources differ. The site did not open on 2 January. If yes, correct the website.
 - Bihar CHO (about 5,000) and BTSC Bihar staff nurse (3,954), ESIC nursing officer, MPESB male nursing officer (326): no official notice seen yet. shs.bihar.gov.in/Advertisement could not be opened on 2 January.
 - Checked and rejected: BLW Varanasi (retired railway staff only), GSSSB Gujarat 131 (closed 12 October 2026), Jharkhand CHO 1,038 (closed 22 November 2026), TMC Varanasi nurse (cancelled).
