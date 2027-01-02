@@ -21,3 +21,10 @@ MOST IMPORTANT, owner's rule of 2 January 2027: show every poster to the owner b
 Map outlines: @svg-maps/india, CC BY 4.0.
 
 Instagram "Video is still processing": nothing is posted yet. Wait 4 minutes, check the account's latest media, then send the same call with the same words once more; it worked every time on 2 January 2027.
+
+## Pending uploads: never forget one (owner's order, 2 January 2027)
+- First thing in every daily run, before any search: read `vacancies/posted.json` and find every entry whose note says the owner approved it and that is missing `video` (YouTube) or `instagram`. Look at the channel and the Instagram account first; what is already there is only recorded.
+- Upload each missing one without asking again, the nearest last date first. If the video file is gone, build it again with `engine/vacancy.py` from the same json file; do not change the json.
+- YouTube: at most 2 vacancy videos a day, because Zapier takes 5 uploads in 24 hours and the evening videos need the rest. More than 2 only when a last date is 2 days away or nearer.
+- An entry stays pending until both ids are saved. Only then set `posted`. If its last date has passed, do not upload it: set `skip`, write why, and tell the owner.
+- Every closing message lists all pending videos by name, with the place that is missing, also when nothing else is new.
