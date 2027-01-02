@@ -1,5 +1,5 @@
 {
- "last_run_date": "2027-01-01",
+ "last_run_date": "2027-01-02",
  "current_question": "01",
  "current_answer_uploaded": true,
  "history": [
@@ -19,15 +19,59 @@
    "concept": "Sudden dyspnoea with SpO2 86%: raise the head of the bed first",
    "quiz_video": "Cjq0MtPngtY",
    "style": "quiz"
+  },
+  {
+   "no": "02",
+   "date": "2027-01-02",
+   "topic": "Medical-Surgical Nursing",
+   "concept": "Conscious hypoglycaemia, glucose 58: 15 g fast sugar by mouth first",
+   "style": "quiz",
+   "instagram": "https://www.instagram.com/reel/DhsZQBby5Az/",
+   "youtube": null
+  },
+  {
+   "no": "02",
+   "date": "2027-01-02",
+   "topic": "Medical-Surgical Nursing",
+   "concept": "Severe hyperkalaemia with tall T waves: IV calcium gluconate first",
+   "style": "reel",
+   "instagram": "https://www.instagram.com/reel/DhsYmKtJCCl/",
+   "youtube": null
+  },
+  {
+   "no": "01",
+   "date": "2027-01-02",
+   "topic": "Transfusion",
+   "concept": "Acute haemolytic transfusion reaction: stop the transfusion first",
+   "style": "reel",
+   "note": "approved sample, not posted anywhere",
+   "instagram": null,
+   "youtube": null
   }
  ],
  "next_style": "classic",
  "ready_quiz": null,
- "pending_upload": {
-  "file": "questions/02.json",
-  "style": "classic",
-  "made": "2027-01-02",
-  "note": "Made and checked, NOT uploaded: Zapier answered 'throttled without retry' twice on 2027-01-02. Check the channel for the title first; if absent, upload this as the next classic Short instead of writing a new one, then delete this entry.",
-  "title": "Which Mistake Can Block the Airway? 🚨 Epiglottitis MCQ | NORCET 12 Staff Nurse #shorts"
- }
+ "pending_upload": [
+  {
+   "file": "questions/02.json",
+   "style": "classic",
+   "video": "https://raw.githubusercontent.com/dnaindore1-design/dna-shorts/2152d088fd8adbd33056881000f5863eb2c9e996/DNA_MCQ_02_Question.mp4",
+   "title": "Which Mistake Can Block the Airway? 🚨 Epiglottitis MCQ | NORCET 12 Staff Nurse #shorts",
+   "note": "YouTube only; Zapier throttled on 2027-01-02 at 08:05, 08:25, 18:02 and 18:12. The owner may upload it by hand: check the channel first. When it is on YouTube, write the id in history and remove this entry. Then set current_question 02, current_answer_uploaded false and add it to history."
+  },
+  {
+   "file": "reel/02-hyperkalemia",
+   "style": "reel",
+   "video": "https://raw.githubusercontent.com/dnaindore1-design/dna-shorts/2152d088fd8adbd33056881000f5863eb2c9e996/DNA_Reel_02_Hyperkalemia_4K.mp4",
+   "title": "This Heart Could STOP Any Moment! 🚨 Hyperkalemia MCQ | NORCET 12 Staff Nurse #shorts",
+   "note": "YouTube only; Zapier throttled on 2027-01-02 at 08:05, 08:25, 18:02 and 18:12. The owner may upload it by hand: check the channel first. When it is on YouTube, write the id in history and remove this entry. Instagram is done. If the 4K file is refused use https://raw.githubusercontent.com/dnaindore1-design/dna-shorts/2152d088fd8adbd33056881000f5863eb2c9e996/DNA_Reel_02_Hyperkalemia.mp4"
+  },
+  {
+   "file": "quiz/02.json",
+   "style": "quiz",
+   "video": "https://raw.githubusercontent.com/dnaindore1-design/dna-shorts/2152d088fd8adbd33056881000f5863eb2c9e996/DNA_Quiz_02.mp4",
+   "title": "Glucose 58 and Trembling! 🚨 What Will You Do FIRST? | NORCET 12 Nursing MCQ #shorts",
+   "note": "YouTube only; Zapier throttled on 2027-01-02 at 08:05, 08:25, 18:02 and 18:12. The owner may upload it by hand: check the channel first. When it is on YouTube, write the id in history and remove this entry. Instagram is done."
+  }
+ ]
 }
