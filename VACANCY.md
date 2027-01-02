@@ -19,3 +19,5 @@ MOST IMPORTANT, owner's rule of 2 January 2027: show every poster to the owner b
 - Right after each upload, save the video id in `posted.json` and push to main (pull first; do not touch `state.json`). No limit on posters a day (owner, 2 January 2027): make one for every confirmed vacancy, the nearest last date first. YouTube uploads through Zapier are limited (see RUNBOOK.md, Limits): after the owner's yes post all on Instagram, and on YouTube as many as it takes that day, the rest on the next day.
 
 Map outlines: @svg-maps/india, CC BY 4.0.
+
+Instagram "Video is still processing": nothing is posted yet. Wait 4 minutes, check the account's latest media, then send the same call with the same words once more; it worked every time on 2 January 2027.
