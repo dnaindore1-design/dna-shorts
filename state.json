@@ -22,5 +22,12 @@
   }
  ],
  "next_style": "classic",
- "ready_quiz": null
+ "ready_quiz": null,
+ "pending_upload": {
+  "file": "questions/02.json",
+  "style": "classic",
+  "made": "2027-01-02",
+  "note": "Made and checked, NOT uploaded: Zapier answered 'throttled without retry' twice on 2027-01-02. Check the channel for the title first; if absent, upload this as the next classic Short instead of writing a new one, then delete this entry.",
+  "title": "Which Mistake Can Block the Airway? 🚨 Epiglottitis MCQ | NORCET 12 Staff Nurse #shorts"
+ }
 }
