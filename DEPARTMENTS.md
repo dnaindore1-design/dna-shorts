@@ -1,6 +1,6 @@
 # Who recruits nurses: the watch list
 
-Owner's standing instruction, 1 January 2027: watch every central body and all 28 states and 8 union territories for nursing officer, staff nurse and CHO vacancies, permanent, contractual or संविदा, and put each confirmed one on the website and on YouTube without being asked.
+Owner's standing instruction, 1 January 2027: watch every central body and all 28 states and 8 union territories for nursing officer, staff nurse and CHO vacancies, permanent, contractual or संविदा, and put each confirmed one on the website and make its poster without being asked. A poster is posted only after the owner has seen it and said yes (see VACANCY.md).
 
 How to use it
 - `coverage.json` holds the last day each group was checked. Each day check group C1, then the groups with the oldest dates (never checked comes first), at least 9 of them, so that the whole list is covered about every 5 days. Save today's date only for groups really checked.
