@@ -5,7 +5,7 @@ LEX={}
 for l in open(D+'lexicon-us-en.txt',encoding='utf8'):
     w,*p=l.split();LEX.setdefault(w,p)
 VOC={l.split(' ')[0] for l in open(D+'tokens.txt',encoding='utf8')}
-OWN={'a':'ə','ay':'ˈeː','bee':'bˈiː','see':'sˈiː','dee':'ɖˈiː','aivee':'ˌIʋˈiː','aiem':'ˌIˈɛm','gluconate':'ɡlˈuːkoːnˌeːʈ','the':'də','first':'fˈəːɾsʈ','nurse':'nˈəɾs','one':'wˈən','antidote':'ˈænʈiːdˌoːʈ','delay':'dɪlˈeː','respiration':'ɹˌɛspɪɾˈeːʃən','respirations':'ɹˌɛspɪɾˈeːʃəns','source':'sˈoːɾs','would':'wˈʊɖ','option':'ˈɔpʃən','hour':'ˈaːʋəɾ','grams':'ɡɾˈæms','millilitres':'mˈɪliːlˌiːʈəɾs','of':'ˈɔf','patellar':'pəʈˈɛlaːɾ','reflexes':'ɾˈiːflɛksɪz','reflex':'ɾˈiːflɛks','her':'hˈəɾ','respiratory':'ɾɛspˈɪɾeːʈɾi','severe':'sɪʋˈiːɾ','magnesium':'mæɡnˈiːʃɪjəm'}
+OWN={'throat':'θɾˈoːʈ','stridor':'sʈɾˈIɖɔːɾ','epiglottitis':'ˌɛpɪɡlɔʈˈIʈɪs','epiglottis':'ˌɛpɪɡlˈɔʈɪs','hib':'hˈɪb','safe':'sˈeːf','a':'ə','ay':'ˈeː','bee':'bˈiː','see':'sˈiː','dee':'ɖˈiː','aivee':'ˌIʋˈiː','aiem':'ˌIˈɛm','gluconate':'ɡlˈuːkoːnˌeːʈ','the':'də','first':'fˈəːɾsʈ','nurse':'nˈəɾs','one':'wˈən','antidote':'ˈænʈiːdˌoːʈ','delay':'dɪlˈeː','respiration':'ɹˌɛspɪɾˈeːʃən','respirations':'ɹˌɛspɪɾˈeːʃəns','source':'sˈoːɾs','would':'wˈʊɖ','option':'ˈɔpʃən','hour':'ˈaːʋəɾ','grams':'ɡɾˈæms','millilitres':'mˈɪliːlˌiːʈəɾs','of':'ˈɔf','patellar':'pəʈˈɛlaːɾ','reflexes':'ɾˈiːflɛksɪz','reflex':'ɾˈiːflɛks','her':'hˈəɾ','respiratory':'ɾɛspˈɪɾeːʈɾi','severe':'sɪʋˈiːɾ','magnesium':'mæɡnˈiːʃɪjəm'}
 M={'A':['e','ː'],'O':['o','ː'],'T':['ʈ'],'ɾ':['ʈ'],'t':['ʈ'],'d':['ɖ'],'θ':['t','ʰ'],'ð':['d'],'w':['ʋ'],'v':['ʋ'],'ɹ':['ɾ'],'ɜ':['ə'],'ʌ':['ə'],'ɑ':['a','ː'],'ᵻ':['ɪ'],'ɚ':['ə','ɾ'],'ᵊ':['ə']}
 B=None
 def ph(w):

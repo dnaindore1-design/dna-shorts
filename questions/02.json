@@ -1,0 +1,32 @@
+{
+ "no": "02",
+ "topic": "Pediatric Nursing",
+ "q": "A 3-year-old with high fever is *drooling,* has stridor and leans forward to breathe. Epiglottitis is suspected. Which action should the nurse *avoid?*",
+ "stem": "Which action should the nurse avoid?",
+ "o": [
+  "Keep the child upright",
+  "Let the parent stay close",
+  "Give humidified oxygen",
+  "Check throat with a spatula"
+ ],
+ "c": 3,
+ "why": [
+  ["Swollen epiglottis", "It can block the airway within hours."],
+  ["Throat examination", "It can cause sudden, complete airway obstruction."],
+  ["Who should examine?", "Only trained experts, where the airway can be secured at once."],
+  ["Nursing priority", "Keep the child calm, call for help and keep airway equipment ready."]
+ ],
+ "not": [
+  "Safe. Sitting up helps the child breathe.",
+  "Safe. A calm child breathes more easily.",
+  "Safe. Give it without upsetting the child.",
+  null
+ ],
+ "rem": "Suspected epiglottitis: do not examine the throat and do not force the child to lie down. Hib vaccine helps prevent it.",
+ "hook": "Which mistake can block the airway?",
+ "sources": [
+  "https://medicalguidelines.msf.org/en/viewport/CG/english/epiglottitis-16689226.html",
+  "https://www.merckmanuals.com/professional/ear-nose-and-throat-disorders/oral-and-pharyngeal-disorders/epiglottitis",
+  "https://medlineplus.gov/ency/article/000605.htm"
+ ]
+}
