@@ -1,10 +1,11 @@
 # Daily nursing Shorts: Drishti Nursing Academy, Indore
 
-Two styles take turns, one new Short a day, all Public (owner's choice, 31 December 2026):
-- **classic**: colourful question Short; its answer and rationale go up the next day (sections 2 and 3).
-- **quiz**: 43-second navy/cyan "Clinical Challenge" with question, countdown, answer and rationale in one video (section 3b). It needs no separate answer video.
+Since 2 January 2027 (owner's order) every day at 6 PM India time, all Public, on YouTube and on Instagram (@dnaindore), and on the Facebook Page when it is connected:
+- **classic**: one colourful question Short; its answer and rationale go up the next day (sections 2 and 3).
+- **quiz**: one 43-second navy/cyan "Clinical Challenge" with question, countdown, answer and rationale in one video (section 3b).
+- **reel**: one 3D clinical scenario Reel. It has its own guide, `reel/README.md`, and its own scheduled task.
 
-Each day: (1) if `current_answer_uploaded` is false, upload that classic answer first (section 2); (2) make and upload one new Short in the style named by `next_style` in `state.json`; (3) after that upload set `next_style` to the other style. So a quiz day normally has two uploads (yesterday's classic answer and the quiz) and a classic day has one. Go by `state.json`, not by the date, so a missed day does not break the order.
+Each day: (1) if `current_answer_uploaded` is false, upload that classic answer first (section 2); (2) one new classic question; (3) one new quiz. The two styles no longer take turns; `next_style` in `state.json` is not used any more. Three different topics on one day. Go by `state.json`, not by the date, so a missed day does not break the order. `history` notes for every video its `youtube` and `instagram` ids.
 
 ## 1. Check first
 - `state.json` holds what has been done. If `last_run_date` is today (Asia/Kolkata), check `current_answer_uploaded` and `history` and do only what is missing. Never upload the same video twice: before each upload, list the channel's recent uploads (playlist `UUCFZE_GUQIemD95lPn78PnA`) and look for the same title.
@@ -80,4 +81,4 @@ One emoji, at most two. Capitals for one or two words only. Never give the answe
 **Learning**: save each title in `history` as `title`. Every Monday read the view and like counts of the Shorts in `history` (videos.list, part statistics), note in `seo_notes` of `state.json` which title pattern, subject and style did best (at least 3 videos each before drawing a conclusion), use more of it, and tell the owner in one line.
 
 ## Limits
-Upload only these videos. Never delete or edit other videos, comments or settings on the channel. If an upload fails, look for the video on the channel before trying once more. On a Zapier task-limit error, stop and report it. Nothing private goes in this public repository.
+Upload only these videos. A Zapier "throttled" answer came on 2 January 2027 after 7 uploads within 24 hours: look at the channel, wait, try once more, then save the rest under `pending_upload` and report it. Never delete or edit other videos, comments or settings on the channel. If an upload fails, look for the video on the channel before trying once more. On a Zapier task-limit error, stop and report it. Nothing private goes in this public repository.

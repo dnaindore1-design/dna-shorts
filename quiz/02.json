@@ -1,0 +1,21 @@
+{
+ "no": "02",
+ "topic": "Medical-Surgical Nursing",
+ "q": "A diabetic patient is *sweating and trembling* but awake and able to swallow. !Glucose is 58 mg/dL.! What should the nurse do ^FIRST?^",
+ "stem": "What should the nurse do ^FIRST?^",
+ "monitor": {"label": "Glucose", "value": "58", "unit": "mg/dL", "fill": 0.2, "wave": "ecg"},
+ "o": ["Give the next insulin dose.", "Send an HbA1c test first.", "Give 15 g of fast sugar.", "Let the patient sleep."],
+ "c": 2,
+ "key": "Awake and can swallow: give 15 g of glucose by mouth",
+ "why": "Fast-acting sugar by mouth _raises blood glucose quickly_ in a patient who is awake and can swallow.",
+ "priority": "*Recheck glucose after 15 minutes.* Still below 70 mg/dL? *Repeat 15 g.*",
+ "remember": "15 GRAMS, 15 MINUTES.",
+ "say": {
+  "q": "A diabetic patient is sweating and trembling, but awake and able to swallow. Blood glucose is fifty eight. What should the nurse do first?",
+  "o": ["Give next insulin dose.", "Send a lab test.", "Give fifteen grams sugar.", "Let the patient sleep."],
+  "why": "Fast sugar by mouth raises blood glucose quickly.",
+  "priority": "Recheck after fifteen minutes. Still below seventy? Repeat it.",
+  "remember": "Fifteen grams, fifteen minutes."
+ },
+ "sources": ["https://www.cdc.gov/diabetes/treatment/treatment-low-blood-sugar-hypoglycemia.html", "https://diabetes.org/living-with-diabetes/hypoglycemia-low-blood-glucose/symptoms-treatment"]
+}
